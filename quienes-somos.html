@@ -33,12 +33,14 @@
   p{ margin:0 0 1.1em; }
   p:last-child{ margin-bottom:0; }
 
-  .photo-band{ background:var(--field); color:var(--on-field); padding-block:clamp(40px,6vw,64px); margin-bottom:clamp(48px,7vw,72px); }
-  .photo-band .wrap{ display:flex; flex-direction:column; align-items:center; gap:18px; }
-  .photo-band img{ width:100%; max-width:320px; aspect-ratio:4/5; object-fit:cover; display:block; clip-path:var(--cut); box-shadow:0 24px 40px -20px rgba(25,12,8,.4); }
-  .photo-band figcaption{ font-size:14.5px; color:var(--on-field-soft); text-align:center; max-width:34ch; }
+  .values{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px 28px; margin-top:1.5em; padding:0; list-style:none; }
+  .values li{ position:relative; padding-left:22px; }
+  .values li::before{ content:''; position:absolute; left:0; top:.5em; width:8px; height:8px; background:var(--accent);
+    clip-path:polygon(2px 0,100% 0,100% calc(100% - 2px),calc(100% - 2px) 100%,0 100%,0 2px); }
+  .values strong{ display:block; font-family:var(--serif); font-size:17px; margin-bottom:.15em; }
+  .values span{ color:var(--ink-soft); font-size:15.5px; }
 
-  .founder{ display:flex; gap:20px; align-items:flex-start; }
+  .founder{ display:flex; gap:20px; align-items:flex-start; background:var(--paper-deep); padding:clamp(24px,4vw,32px); }
   .founder .mark{ flex:none; width:52px; height:52px; border-radius:50%; background:var(--btn-face); color:var(--btn-text); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:20px; }
 
   .cta{ background:var(--darkest); color:var(--paper); padding-block:clamp(56px,8vw,88px); text-align:center; }
@@ -69,34 +71,42 @@
 
 <main>
   <div class="wrap">
-    <h1>De bodas y despedidas a salas de reuniones.</h1>
-    <p class="lede">Oh My Kit empezó montando regalos para un puñado de personas. Hoy montamos kits para empresas enteras, sin perder esa costumbre de tratar cada caja como si fuera la única que vamos a hacer.</p>
+    <h1>Kits a medida para empresas con nombre y apellido.</h1>
+    <p class="lede">Oh My Kit es la empresa fundada por Beatriz Sánchez Paniagua, especializada en el diseño y la fabricación de kits corporativos personalizados para compañías que quieren dejar huella en cada evento, lanzamiento y campaña.</p>
 
     <section class="block">
-      <h2>De dónde venimos</h2>
-      <p>Esto empezó con bodas, cumpleaños y despedidas de soltero: cajas pensadas para una persona y un día muy concretos, montadas a mano una a una. Nada de plantillas ni de «elige entre estas tres opciones».</p>
-      <p>Con el tiempo empezaron a llegar encargos distintos. Una empresa que quería dar la bienvenida a alguien nuevo con ese mismo cuidado. Una marca que necesitaba algo mejor que una bolsa con el logo estampado para el lanzamiento de su producto. Nos dimos cuenta de que el oficio era exactamente el mismo. Solo cambiaba quién abría la caja.</p>
+      <h2>Nuestra historia</h2>
+      <p>Oh My Kit nace de la mano de Beatriz Sánchez Paniagua con un objetivo claro: ayudar a las empresas a comunicar su identidad de marca a través de experiencias físicas memorables. Desde nuestros inicios, nos hemos especializado en el diseño, la producción y el montaje artesanal de kits corporativos a medida, adaptados a cada sector, cada presupuesto y cada ocasión.</p>
+      <p>Hoy trabajamos con compañías de todos los tamaños —desde startups hasta grandes multinacionales— acompañándolas en momentos clave de su actividad: el lanzamiento de un producto, la presencia en una feria o congreso, una campaña de marketing con impacto real, o la bienvenida a un nuevo miembro del equipo.</p>
     </section>
-  </div>
 
-  <figure class="photo-band">
-    <div class="wrap">
-      <img src="fotos/omk/omk-kit-vertical.jpg" alt="El welcome pack de Oh My Kit, el primero que hicimos para nosotros mismos">
-      <figcaption>El primer kit que montamos para nosotros mismos, no para un cliente.</figcaption>
-    </div>
-  </figure>
-
-  <div class="wrap">
     <section class="block">
-      <h2>Por qué solo empresas, ahora</h2>
-      <p>Decidimos dejar de vender kits sueltos a particulares y centrarnos solo en empresas. No porque se nos diera peor lo personal, sino porque es justo lo contrario: aplicamos ese mismo criterio a cada kit de empresa que antes reservábamos para una boda. Nada de catálogo cerrado ni de mínimos de 100 unidades sin preguntar primero qué celebráis. Cada kit se piensa para una fecha y una ocasión concretas, y no se vuelve a repetir.</p>
+      <h2>Nuestra misión</h2>
+      <p>Ayudar a las empresas a conectar con sus equipos, clientes y partners a través de kits que no se quedan en un cajón: productos cuidados al detalle que transmiten profesionalidad, calidad y el valor diferencial de cada marca que confía en nosotros.</p>
+    </section>
+
+    <section class="block">
+      <h2>Nuestra visión</h2>
+      <p>Convertirnos en el partner de referencia en el diseño de kits corporativos personalizados a nivel nacional, reconocidos por nuestra capacidad de adaptación, nuestra atención al detalle y nuestro compromiso inquebrantable con la calidad artesanal, por encima de la producción en masa.</p>
+    </section>
+
+    <section class="block">
+      <h2>Nuestros valores</h2>
+      <ul class="values">
+        <li><strong>Personalización</strong><span>Sin catálogo cerrado: cada kit se diseña desde cero para cada cliente.</span></li>
+        <li><strong>Calidad artesanal</strong><span>Cada pieza se revisa y se monta a mano, una a una.</span></li>
+        <li><strong>Compromiso</strong><span>Los plazos acordados se cumplen, siempre.</span></li>
+        <li><strong>Cercanía</strong><span>Trato directo y cercano en cada proyecto, por grande o pequeño que sea.</span></li>
+        <li><strong>Excelencia</strong><span>La mejora continua guía cada kit que sale de nuestro taller.</span></li>
+        <li><strong>Pasión por el detalle</strong><span>Lo que diferencia a un buen kit de uno inolvidable.</span></li>
+      </ul>
     </section>
 
     <section class="block founder">
       <div class="mark" aria-hidden="true">BSP</div>
       <div>
         <h2>Quién hay detrás</h2>
-        <p>Oh My Kit lo lleva Beatriz Sánchez Paniagua, que empezó montando cajas a mano en su propia mesa y sigue revisando cada kit antes de que salga por la puerta — cueste lo que cueste escalarlo.</p>
+        <p>Al frente de Oh My Kit está Beatriz Sánchez Paniagua, fundadora y responsable de que cada kit que sale de nuestro taller cumpla con los estándares de calidad que hacen única a la marca. Su visión y su exigencia son el motor de una empresa en constante crecimiento, comprometida con la excelencia en cada proyecto que asume.</p>
       </div>
     </section>
   </div>
