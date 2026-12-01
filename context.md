@@ -2,7 +2,7 @@
 
 > **Para qué sirve este archivo.** Es la memoria del proyecto entre sesiones: qué se decidió, por qué, qué se descartó y qué queda pendiente. Al empezar una sesión nueva, léelo entero antes de tocar nada. Al terminar, actualízalo con lo que haya cambiado.
 
-Última actualización: 4 de noviembre de 2026
+Última actualización: 1 de diciembre de 2026
 Objetivo del proyecto: lavado de cara de ohmykit.com, pasando de un modelo mixto B2B/B2C con venta directa en web a un negocio **exclusivamente B2B**, sin checkout ni compra directa. El foco del negocio no es merchandising genérico de empresa, sino **packs/kits personalizados para eventos concretos y campañas de marketing concretas** (y, puntualmente, welcome packs).
 
 ## 1. Diagnóstico de la web actual (ohmykit.com)
@@ -207,6 +207,17 @@ El cliente dejó fotos reales en `fotos/<empresa>/`: **Zoetis** (campaña "Vamos
 - Carpetas y nombres de archivo normalizados a minúsculas/ASCII sin espacios ni comillas tipográficas (`fotos/zoetis/zoetis-caja-abierta.jpg`, etc.) — los nombres originales tenían tildes, comillas « » / " " y espacios, nada de eso es seguro para servir en web sin encodear.
 
 **Pendiente:** CBRE solo tiene 2 fotos (el cliente dijo que podría faltar una tercera, sin confirmar); si llega, hay que decidir dónde encaja. Los logos de cliente (sección "Han confiado en nosotros") siguen siendo texto "[LOGO]" — en cuanto lleguen logos reales (preferiblemente SVG monocromo, o PNG con fondo transparente) hay que además escribir el CSS para mostrarlos como imagen, que ahora mismo no existe.
+
+### v23 — Microsoft y OMK se suman al carrusel del hero; años reales
+Dos marcas nuevas, una foto cada una (no 3 como Zoetis/CBRE/Burger King): `fotos/microsoft/microsoft-kit.jpg` (caja con snacks + tarjeta de Copilot) y `fotos/omk/omk-kit-bienvenida.jpg` (el propio welcome pack de Oh My Kit — kit hecho para sí mismos). Mismo proceso de siempre: carpeta renombrada a minúsculas de verdad (de nuevo el problema de mayúsculas de APFS, ver v19) y PNG original comprimido a `.jpg` (~250KB).
+
+**El carrusel del hero pasa de 3 a 5 slides**, en orden cronológico por año: Burger King (2021) → CBRE (2022) → Zoetis (2023) → Microsoft (2026) → OMK (2026). Añadidos los 2 `<button class="dot">` que faltaban para que coincidan con los 5 slides.
+
+**Las leyendas del carrusel se simplifican**: se quita el nombre de la campaña (el `<span>`) y se deja solo `<em>Empresa · Año</em>`. La galería "Algunos kits" (la de debajo, con la foto grande) no se tocó — ahí sí se sigue viendo el nombre de la campaña, el cliente solo pidió cambiar "el primer carrusel".
+
+Como Microsoft y OMK solo tienen una foto cada una (y ya está en el carrusel), no se añadieron también a la galería — así no se repite la misma foto dos veces en la misma página, igual que se hizo con las otras tres marcas.
+
+**La foto de OMK es horizontal (1448×1086)**, no vertical 4:5 como el resto — se comprobó el recorte 2:3 del carrusel con una captura antes de darlo por bueno: el recorte centrado deja fuera la mochila pero encuadra perfecto la caja con "OMK!" en la solapa, así que no hizo falta tocar `object-position`.
 
 ### v20 — Repositorio en GitHub y despliegue en Cloudflare Pages
 El proyecto pasa de vivir solo en local a tener control de versiones real y despliegue en la nube.
