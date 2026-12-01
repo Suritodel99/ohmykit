@@ -236,6 +236,19 @@ Los 6 hallazgos de la revisión quedan resueltos.
 
 **La access key de Web3Forms está en claro dentro del HTML** (`<input type="hidden" name="access_key" value="...">`). Esto es por diseño del propio servicio, no un descuido: esa clave solo sirve para *recibir* envíos en la cuenta asociada, no da acceso a nada más, y Web3Forms espera que esté en el frontend. No confundir con un secreto real (como el token de GitHub) que si no debería circular así.
 
+### v22 — Aviso legal y política de privacidad
+Dos páginas nuevas, independientes de `index.html`, con el mismo estilo visual (paleta, Gloock/Hanken Grotesk) pero sin todo el CSS de la landing (no hace falta para texto corrido):
+
+- `aviso-legal.html` — datos identificativos (LSSICE art. 10), objeto, condiciones de uso, propiedad intelectual, exclusión de responsabilidad, enlaces a terceros, legislación aplicable.
+- `privacidad.html` — responsable del tratamiento, finalidad y legitimación del formulario de contacto, plazo de conservación, destinatarios (Web3Forms como encargado del tratamiento, con aviso de transferencia fuera del EEE; también se menciona Google Fonts como transmisión de IP a Google), derechos ARCO-POL y cómo ejercerlos, y cómo reclamar ante la AEPD.
+- El footer de `index.html` ya enlaza a las dos.
+- **Titular: Beatriz Sánchez Paniagua, autónoma (sin sociedad detrás).** El NIF y el domicilio van como placeholder bien visible (fondo de color + texto "PENDIENTE") hasta que los facilite — deliberadamente no se inventó nada.
+- **Importante — esto NO es asesoría legal real**, es una base estándar razonable. Antes de publicar la web habría que pasarlo por un abogado o gestoría, sobre todo porque hay un formulario que recoge datos personales de verdad.
+
+**Dos cosas más relacionadas con cumplimiento, detectadas pero no resueltas (se le indicaron al cliente, a la espera de que decida):**
+1. **Google Fonts cargado desde `fonts.googleapis.com`** transmite la IP del visitante a Google en cada carga de página, independientemente de si usa el formulario. Hay jurisprudencia europea (ej. sentencia del Landgericht München, 2022) que considera esto un tratamiento de datos sin base legal si no se autoaloja la fuente. La política de privacidad ya lo menciona como transmisión a terceros, pero el arreglo técnico real (autoalojar los `.woff2` en vez de enlazar a Google) sigue sin hacerse.
+2. **Banner de cookies:** no hace falta ahora mismo — la web no usa ninguna cookie propia (sin analítica, sin publicidad). Si en el futuro se añade analítica (ej. para medir el blog de SEO del que se habló), habría que revisarlo de nuevo.
+
 ## 4. Entregables (artifacts publicados)
 
 - **Landing B2B (versión actual, en producción):**
@@ -258,7 +271,7 @@ Los 6 hallazgos de la revisión quedan resueltos.
 1. *(Parcialmente resuelto en v19: fotos reales de 3 clientes ya en el carrusel y la galería.)* Quedan por hacer reales los "suele llevar" del índice de ocasiones (siguen siendo un ejemplo inventado) y confirmar el año de cada campaña (ahora mismo "[Año]" literal).
 2. **Logos de clientes**: siguen siendo texto "[LOGO]" — pendiente de recibirlos (SVG monocromo o PNG con fondo transparente) y de escribir el CSS/HTML para mostrarlos como imagen de verdad.
 3. ~~Formulario de contacto sin destino.~~ *(Resuelto en v21: envía por Web3Forms a hola@ohmykit.com. Ver v21.)*
-4. **Textos legales**: los enlaces de Aviso legal y Privacidad del pie están vacíos.
+4. ~~Textos legales vacíos.~~ *(Resuelto en v22: aviso-legal.html y privacidad.html creados. Pendiente de rellenar el NIF y el domicilio reales de Beatriz, y de que los revise una gestoría/abogado antes de publicar — ver v22.)*
 5. Valorar secciones adicionales si hacen falta: casos de éxito, precios orientativos o FAQ.
 6. ~~Arreglar el desbordamiento horizontal en móvil.~~ *(Resuelto en v15: no era un problema de CSS — faltaba `<meta viewport>` y la estructura `<html>/<head>/<body>`. Ver v15.)*
 7. Cuando el contenido esté cerrado, decidir cómo se implementa en producción (¿se mantiene WordPress, se monta en otro sitio?) y qué pasa con la tienda WooCommerce actual y sus URLs.
