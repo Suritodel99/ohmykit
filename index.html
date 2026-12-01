@@ -125,14 +125,14 @@
   /* --- Carrusel del hero -------------------------------------------------
      Para añadir o quitar un slide: añade/quita su <figure class="slide"> y
      su <button class="dot"> correspondiente en .dots (van a la par). Recorte
-     de foto fijo en 2:3 (más vertical que un flatlay normal, sin llegar a la
-     proporción de una pantalla de móvil real).
+     de foto fijo en 4:5 — el mismo ratio nativo de las fotos que llegan del
+     cliente, para no recortarlas de más.
      ---------------------------------------------------------------------- */
   .carousel{ width:100%; max-width:380px; display:flex; flex-direction:column; gap:18px; }
   .frame{ overflow:hidden; clip-path:var(--cut); box-shadow:0 30px 50px -22px rgba(25,12,8,.55); }
   .track{ display:flex; transition:transform .65s cubic-bezier(.4,0,.2,1); }
   .slide{ min-width:100%; margin:0; background:var(--label); color:var(--ink); }
-  .slide img{ display:block; width:100%; aspect-ratio:2/3; object-fit:cover; }
+  .slide img{ display:block; width:100%; aspect-ratio:4/5; object-fit:cover; }
   .slide figcaption{ display:flex; justify-content:space-between; align-items:baseline; gap:14px;
     padding:12px 16px; border-top:1.5px solid var(--ink); font-family:var(--mono); font-size:11.5px;
     letter-spacing:.07em; text-transform:uppercase; }
@@ -152,7 +152,9 @@
   .clients{ border-bottom:1px solid var(--rule); padding-block:26px; }
   .clients .wrap{ display:flex; align-items:center; gap:24px 48px; flex-wrap:wrap; }
   .clients p{ font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); }
-  .logos{ display:flex; gap:16px 40px; flex-wrap:wrap; font-family:var(--mono); font-size:13px; color:var(--faint); }
+  .logos{ display:flex; align-items:center; gap:28px 48px; flex-wrap:wrap; font-family:var(--mono); font-size:13px; color:var(--faint); }
+  .logos img{ display:block; height:26px; width:auto; max-width:110px; object-fit:contain; filter:brightness(0); opacity:.45; transition:opacity .2s; }
+  .logos img:hover{ opacity:.85; }
 
   .occasions{ padding-block:clamp(72px,10vw,128px); }
   .sec-intro{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px 48px; flex-wrap:wrap; margin-bottom:clamp(36px,5vw,56px); }
@@ -267,12 +269,10 @@
   .steps p{ color:var(--on-dark); font-size:16.5px; max-width:48ch; }
 
   .work{ padding-block:clamp(72px,10vw,128px); }
-  .work-grid{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:28px; }
+  .work-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
   .work-item{ margin:0; display:flex; flex-direction:column; gap:12px; }
-  .work-item.big{ grid-row:span 3; }
   .photo{ background:repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 13px), var(--paper-deep); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); aspect-ratio:4/5; overflow:hidden; }
   .photo img{ display:block; width:100%; height:100%; object-fit:cover; }
-  .work-item.big .photo{ aspect-ratio:auto; flex:1; min-height:360px; }
   .work-item figcaption{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
   .work-item .t{ font-family:var(--serif); font-size:21px; }
   .work-item .m{ font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); }
@@ -319,8 +319,6 @@
     .row .contents .k{ display:block; margin-bottom:1px; }
     .process-grid, .contact-grid, .work-grid{ grid-template-columns:minmax(0,1fr); }
     .process-head{ position:static; }
-    .work-item.big{ grid-row:auto; }
-    .work-item.big .photo{ aspect-ratio:4/5; min-height:0; flex:none; }
     .story blockquote, .story cite{ margin-left:0; }
   }
   @media (max-width: 640px){
@@ -379,7 +377,7 @@
             <figcaption><em>Microsoft · 2026</em></figcaption>
           </figure>
           <figure class="slide">
-            <img src="fotos/omk/omk-kit-bienvenida.jpg" alt="Welcome pack de Oh My Kit: botella, libreta, tarjetero, pegatinas y mochila">
+            <img src="fotos/omk/omk-kit-vertical.jpg" alt="Welcome pack de Oh My Kit: botella, libreta, tarjetero, pegatinas y mochila">
             <figcaption><em>OMK · 2026</em></figcaption>
           </figure>
           </div>
@@ -407,7 +405,10 @@
     <div class="wrap">
       <p>Han confiado en nosotros</p>
       <ul class="logos">
-        <li>[LOGO]</li><li>[LOGO]</li><li>[LOGO]</li><li>[LOGO]</li><li>[LOGO]</li><li>[LOGO]</li>
+        <li><img src="logos/burger-king.png" alt="Burger King"></li>
+        <li><img src="logos/cbre.png" alt="CBRE"></li>
+        <li><img src="logos/zoetis.png" alt="Zoetis"></li>
+        <li><img src="logos/microsoft.png" alt="Microsoft"></li>
       </ul>
     </div>
   </section>
@@ -675,7 +676,7 @@
         <p>Cada uno se hizo para una ocasión distinta.</p>
       </div>
       <div class="work-grid">
-        <figure class="work-item big">
+        <figure class="work-item">
           <div class="photo"><img src="fotos/zoetis/zoetis-cajas-apiladas.jpg" alt="Varias cajas del kit «Vamos, Go!» apiladas, con el logo de Zoetis"></div>
           <figcaption><span class="m">Zoetis · 2023</span></figcaption>
         </figure>

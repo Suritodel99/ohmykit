@@ -262,7 +262,18 @@ Dos páginas nuevas, independientes de `index.html`, con el mismo estilo visual 
 1. **Google Fonts cargado desde `fonts.googleapis.com`** transmite la IP del visitante a Google en cada carga de página, independientemente de si usa el formulario. Hay jurisprudencia europea (ej. sentencia del Landgericht München, 2022) que considera esto un tratamiento de datos sin base legal si no se autoaloja la fuente. La política de privacidad ya lo menciona como transmisión a terceros, pero el arreglo técnico real (autoalojar los `.woff2` en vez de enlazar a Google) sigue sin hacerse.
 2. **Banner de cookies:** no hace falta ahora mismo — la web no usa ninguna cookie propia (sin analítica, sin publicidad). Si en el futuro se añade analítica (ej. para medir el blog de SEO del que se habló), habría que revisarlo de nuevo.
 
-## 4. Entregables (artifacts publicados)
+### v24 — Recorte real 4:5 en vez de forzado, y logos de clientes
+El cliente avisó de que, aunque las fotos ya eran verticales, el carrusel seguía recortándolas de más. Causa: el carrusel usaba `aspect-ratio:2/3` (más estrecho que el 4:5 real de las fotos) y la galería forzaba la foto grande de Zoetis a la altura de 3 fotos pequeñas apiladas (herencia del v23, cuando se añadió OMK a la galería). Arreglo, sin tocar ningún archivo de imagen:
+
+- **Carrusel**: `.slide img` pasa de `aspect-ratio:2/3` a `4/5` — coincide exactamente con el ratio nativo de las 5 fotos (todas 1122×1402 salvo la de Microsoft, también 4:5). Cero recorte ya en ningún slide.
+- **Carrusel, slide de OMK**: cambiado de la foto horizontal (`omk-kit-bienvenida.jpg`) a la vertical que llegó después (`omk-kit-vertical.jpg`) — con el marco ya en 4:5, usar la horizontal habría recortado la mochila o la caja.
+- **Galería "Algunos kits"**: se abandona el esquema "1 foto grande + 3 pequeñas apiladas" (obligaba a estirar la foto de Zoetis mucho más allá de su ratio real para igualar la altura de la columna de al lado). Pasa a una **rejilla uniforme 2×2**, las 4 fotos al mismo tamaño y en su 4:5 nativo, cero recorte. Se quitó la clase `.work-item.big` y su CSS asociado (ya no hacía nada útil).
+
+**Logos de clientes añadidos** (sección "Han confiado en nosotros", antes "[LOGO]" de relleno): el cliente dejó una carpeta `Logos/logos/` en la raíz con PNG y SVG de Burger King, CBRE, Microsoft y Zoetis — movida a `logos/` (minúsculas, sin anidar; mismo problema de mayúsculas de APFS de siempre, ver v19/v23).
+
+- **Los SVG no son vectores reales**: son reconstrucciones autotrazadas (`Generator: visioncortex VTracer`), con miles de curvas Bézier reproduciendo un PNG a ciegas — el de Burger King pesa 70KB de puro ruido para lo que debería ser un logo simple. Se usaron los **PNG** en su lugar, bastante más ligeros (2–112KB) y visualmente idénticos. Si en algún momento el cliente consigue el vector oficial de cada marca (desde su página de prensa/brand assets), se puede sustituir sin tocar el HTML.
+- **Hallazgo:** el PNG de CBRE estaba compuesto enteramente de píxeles blancos (`255,255,255`, solo variaba el alfa) — invisible sobre el fondo claro de esta sección. Se resolvió de raíz aplicando a los 4 logos un filtro CSS compartido (`filter:brightness(0); opacity:.45`, con `opacity:.85` al pasar el ratón) que los convierte a todos en una silueta gris oscuro uniforme — look de "trust bar" habitual, y de paso soluciona lo de CBRE sin necesitar un caso especial ni pedir un archivo nuevo.
+- Apareció también `02_monograma_rosa.svg` (ahora `logos/omk-monograma.svg`): no es un logo de cliente, es un vector real y limpio (`<text>OMK!</text>` en Gloock, rosa) — probablemente pensado para un favicon o marca de la propia Oh My Kit. No se ha usado todavía en ningún sitio.
 
 - **Landing B2B (versión actual, en producción):**
   https://claude.ai/code/artifact/766d6d54-b126-40ec-bf0d-4b67e3c85393
