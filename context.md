@@ -219,6 +219,8 @@ Como Microsoft y OMK solo tienen una foto cada una (y ya está en el carrusel), 
 
 **La foto de OMK es horizontal (1448×1086)**, no vertical 4:5 como el resto — se comprobó el recorte 2:3 del carrusel con una captura antes de darlo por bueno: el recorte centrado deja fuera la mochila pero encuadra perfecto la caja con "OMK!" en la solapa, así que no hizo falta tocar `object-position`.
 
+**Corrección en el mismo v23:** el cliente mandó después una segunda foto, `fotos/omk/omk-kit-vertical.jpg` (esta sí 1122×1402, vertical como las demás, caja + mochila completas sin recortar), y pidió añadir OMK **también** a la galería "Algunos kits" con esta foto (no con la horizontal del carrusel, que ahí sí se habría recortado mal) y quitar el nombre de campaña de esa sección también — se simplifican las 4 leyendas a "Empresa · Año" y se rellenan los años reales (antes tenían "[Año]" sin usar, se quedó a medias en la primera pasada). La galería pasa de 3 a 4 kits: cambió `.work-item.big{grid-row:span 2}` a `span 3` para que la foto grande de Zoetis siga ocupando toda la altura de las tres pequeñas apiladas (CBRE, Burger King, OMK) en vez de dos. Comprobado con captura de pantalla completa antes de dar el cambio por bueno.
+
 ### v20 — Repositorio en GitHub y despliegue en Cloudflare Pages
 El proyecto pasa de vivir solo en local a tener control de versiones real y despliegue en la nube.
 
