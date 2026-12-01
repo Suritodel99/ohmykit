@@ -110,7 +110,11 @@
 
   header{ position:sticky; top:0; z-index:20; background:var(--paper); border-bottom:1px solid var(--rule); }
   .bar{ display:flex; align-items:center; gap:clamp(16px,4vw,48px); padding-block:14px; }
-  .logo{ font-family:var(--serif); font-size:23px; text-decoration:none; margin-right:auto; }
+  .logo{ position:relative; display:inline-block; font-family:var(--serif); font-size:23px; text-decoration:none; margin-right:auto; }
+  .logo span{ display:inline-block; transition:opacity .25s ease; }
+  .logo .logo-short{ position:absolute; left:0; top:0; opacity:0; white-space:nowrap; }
+  header.scrolled .logo .logo-full{ opacity:0; }
+  header.scrolled .logo .logo-short{ opacity:1; }
   .nav{ display:flex; gap:clamp(18px,3vw,32px); font-size:15px; font-weight:500; }
   .nav a{ text-decoration:none; }
   .nav a:hover{ color:var(--accent); }
@@ -335,7 +339,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#">Oh My Kit!</a>
+    <a class="logo" href="#" aria-label="Oh My Kit! — ir al inicio"><span class="logo-full" aria-hidden="true">Oh My Kit!</span><span class="logo-short" aria-hidden="true">OMK!</span></a>
     <nav class="nav" aria-label="Principal">
       <a href="#kits">Kits</a>
       <a href="#proceso">Cómo trabajamos</a>
@@ -361,6 +365,10 @@
         <div class="frame">
           <div class="track">
           <figure class="slide">
+            <img src="fotos/omk/omk-kit-vertical.jpg" alt="Welcome pack de Oh My Kit: botella, libreta, tarjetero, pegatinas y mochila">
+            <figcaption><em>OMK · 2026</em></figcaption>
+          </figure>
+          <figure class="slide">
             <img src="fotos/burger-king/bk-caja-abierta.jpg" alt="Kit promocional de Burger King: camiseta, libreta, calcetines, bolígrafo y donuts">
             <figcaption><em>Burger King · 2021</em></figcaption>
           </figure>
@@ -375,10 +383,6 @@
           <figure class="slide">
             <img src="fotos/microsoft/microsoft-kit.jpg" alt="Kit de Microsoft: caja con snacks y bebidas, con una tarjeta de Copilot">
             <figcaption><em>Microsoft · 2026</em></figcaption>
-          </figure>
-          <figure class="slide">
-            <img src="fotos/omk/omk-kit-vertical.jpg" alt="Welcome pack de Oh My Kit: botella, libreta, tarjetero, pegatinas y mochila">
-            <figcaption><em>OMK · 2026</em></figcaption>
           </figure>
           </div>
         </div>
@@ -758,6 +762,23 @@
 </footer>
 
 <script>
+  // --- Logo del header: se abrevia a "OMK!" en cuanto se empieza a scrollear
+  (function(){
+    var header = document.querySelector('header');
+    if(!header) return;
+    var pendiente = false;
+    function alScroll(){
+      if(pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(function(){
+        header.classList.toggle('scrolled', window.scrollY > 8);
+        pendiente = false;
+      });
+    }
+    window.addEventListener('scroll', alScroll, { passive:true });
+    alScroll();
+  })();
+
   // --- Envío del formulario de contacto (Web3Forms, sin backend propio) --
   (function(){
     var form = document.getElementById('contact-form');

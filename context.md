@@ -275,6 +275,12 @@ El cliente avisó de que, aunque las fotos ya eran verticales, el carrusel segu�
 - **Hallazgo:** el PNG de CBRE estaba compuesto enteramente de píxeles blancos (`255,255,255`, solo variaba el alfa) — invisible sobre el fondo claro de esta sección. Se resolvió de raíz aplicando a los 4 logos un filtro CSS compartido (`filter:brightness(0); opacity:.45`, con `opacity:.85` al pasar el ratón) que los convierte a todos en una silueta gris oscuro uniforme — look de "trust bar" habitual, y de paso soluciona lo de CBRE sin necesitar un caso especial ni pedir un archivo nuevo.
 - Apareció también `02_monograma_rosa.svg` (ahora `logos/omk-monograma.svg`): no es un logo de cliente, es un vector real y limpio (`<text>OMK!</text>` en Gloock, rosa) — probablemente pensado para un favicon o marca de la propia Oh My Kit. No se ha usado todavía en ningún sitio.
 
+### v25 — OMK primero en el carrusel; logo del header se abrevia al hacer scroll
+- El carrusel del hero reordena sus 5 slides para que **OMK vaya primero** (antes Burger King).
+- El logo de la cabecera ("Oh My Kit!") ahora hace un *crossfade* a **"OMK!"** en cuanto se empieza a hacer scroll (umbral de 8px, por `requestAnimationFrame` igual que el resto de listeners de scroll del archivo). Implementado con dos `<span>` superpuestos (`.logo-full`/`.logo-short`) dentro de `.logo`, el visible en cada momento controlado por una clase `scrolled` en el `<header>`; el `<a>` lleva `aria-label` fijo para que el nombre accesible no cambie con la animación.
+
+## 4. Entregables (artifacts publicados)
+
 - **Landing B2B (versión actual, en producción):**
   https://claude.ai/code/artifact/766d6d54-b126-40ec-bf0d-4b67e3c85393
 - **Documento de exploración de paletas** (histórico de las 10 direcciones probadas — 5 iniciales + 5 otoñales):
