@@ -87,7 +87,7 @@
   html{ -webkit-text-size-adjust:100%; }
   @media (prefers-reduced-motion: no-preference){ html{ scroll-behavior:smooth; } }
   body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; }
-  h1,h2,h3,.logo,.brand,.label-title,.work-item .t,.story blockquote{ font-family:var(--serif); font-weight:var(--display-weight); letter-spacing:var(--display-track); }
+  h1,h2,h3,.logo,.brand,.label-title,.story blockquote{ font-family:var(--serif); font-weight:var(--display-weight); letter-spacing:var(--display-track); }
   h1,h2,h3{ margin:0; text-wrap:balance; }
   p{ margin:0; text-wrap:pretty; }
   ul,ol{ list-style:none; margin:0; padding:0; }
@@ -153,11 +153,11 @@
   .arrow svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
   @media (prefers-reduced-motion: reduce){ .track{ transition:none; } }
 
-  .clients{ border-bottom:1px solid var(--rule); padding-block:26px; }
-  .clients .wrap{ display:flex; align-items:center; gap:24px 48px; flex-wrap:wrap; }
+  .clients{ border-bottom:1px solid var(--rule); padding-block:36px; }
+  .clients .wrap{ display:flex; align-items:center; gap:24px 52px; flex-wrap:wrap; }
   .clients p{ font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); }
-  .logos{ display:flex; align-items:center; gap:28px 48px; flex-wrap:wrap; font-family:var(--mono); font-size:13px; color:var(--faint); }
-  .logos img{ display:block; height:26px; width:auto; max-width:110px; object-fit:contain; filter:brightness(0); opacity:.45; transition:opacity .2s; }
+  .logos{ display:flex; align-items:center; gap:32px 56px; flex-wrap:wrap; font-family:var(--mono); font-size:13px; color:var(--faint); }
+  .logos img{ display:block; height:36px; width:auto; max-width:140px; object-fit:contain; filter:brightness(0); opacity:.45; transition:opacity .2s; }
   .logos img:hover{ opacity:.85; }
 
   .occasions{ padding-block:clamp(72px,10vw,128px); }
@@ -272,15 +272,6 @@
   .steps h3{ font-size:clamp(23px,2.2vw,28px); line-height:1.15; margin-bottom:8px; }
   .steps p{ color:var(--on-dark); font-size:16.5px; max-width:48ch; }
 
-  .work{ padding-block:clamp(72px,10vw,128px); }
-  .work-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
-  .work-item{ margin:0; display:flex; flex-direction:column; gap:12px; }
-  .photo{ background:repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 13px), var(--paper-deep); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); aspect-ratio:4/5; overflow:hidden; }
-  .photo img{ display:block; width:100%; height:100%; object-fit:cover; }
-  .work-item figcaption{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
-  .work-item .t{ font-family:var(--serif); font-size:21px; }
-  .work-item .m{ font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); }
-
   .contact{ background:var(--field); color:var(--on-field); padding-block:clamp(72px,10vw,128px); }
   .contact .btn{ --shadow:var(--btn-shadow-field); }
   .contact-grid{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:48px clamp(40px,7vw,96px); align-items:start; }
@@ -321,7 +312,7 @@
     .index{ border-top:1.5px solid var(--ink); }
     .row .contents{ margin-top:10px; }
     .row .contents .k{ display:block; margin-bottom:1px; }
-    .process-grid, .contact-grid, .work-grid{ grid-template-columns:minmax(0,1fr); }
+    .process-grid, .contact-grid{ grid-template-columns:minmax(0,1fr); }
     .process-head{ position:static; }
     .story blockquote, .story cite{ margin-left:0; }
   }
@@ -344,7 +335,6 @@
       <a href="quienes-somos.html">Quiénes somos</a>
       <a href="#kits">Kits</a>
       <a href="#proceso">Cómo trabajamos</a>
-      <a href="#proyectos">Proyectos</a>
     </nav>
     <a class="btn small" href="#contacto"><span>Pedir propuesta</span></a>
   </div>
@@ -354,7 +344,7 @@
 
   <section class="hero">
     <div class="hero-text">
-      <h1>El kit que hace decir «oh, my».</h1>
+      <h1>El kit que hace decir «Oh, my».</h1>
       <p class="lede">Diseñamos y montamos a mano kits para lanzamientos, ferias, convenciones y campañas de marketing. Cada uno se piensa para una fecha concreta y no se vuelve a repetir.</p>
       <div class="actions">
         <a class="btn" href="#contacto"><span>Pedir propuesta</span></a>
@@ -414,6 +404,9 @@
         <li><img src="logos/cbre.png" alt="CBRE"></li>
         <li><img src="logos/zoetis.png" alt="Zoetis"></li>
         <li><img src="logos/microsoft.png" alt="Microsoft"></li>
+        <li><img src="logos/telefonica.png" alt="Telefónica"></li>
+        <li><img src="logos/netcentric.png" alt="Netcentric"></li>
+        <li><img src="logos/dcycle.png" alt="Dcycle"></li>
       </ul>
     </div>
   </section>
@@ -671,33 +664,6 @@
           </div>
         </li>
       </ol>
-    </div>
-  </section>
-
-  <section class="work" id="proyectos">
-    <div class="wrap">
-      <div class="sec-intro">
-        <h2>Algunos kits</h2>
-        <p>Cada uno se hizo para una ocasión distinta.</p>
-      </div>
-      <div class="work-grid">
-        <figure class="work-item">
-          <div class="photo"><img src="fotos/zoetis/zoetis-cajas-apiladas.jpg" alt="Varias cajas del kit «Vamos, Go!» apiladas, con el logo de Zoetis"></div>
-          <figcaption><span class="m">Zoetis · 2023</span></figcaption>
-        </figure>
-        <figure class="work-item">
-          <div class="photo"><img src="fotos/cbre/cbre-bolsas-apiladas.jpg" alt="Varias bolsas del kit «Por fin nos reencontramos», con el logo de CBRE"></div>
-          <figcaption><span class="m">CBRE · 2022</span></figcaption>
-        </figure>
-        <figure class="work-item">
-          <div class="photo"><img src="fotos/burger-king/bk-cajas-apiladas.jpg" alt="Varias cajas del kit promocional apiladas, con el logo de Burger King"></div>
-          <figcaption><span class="m">Burger King · 2021</span></figcaption>
-        </figure>
-        <figure class="work-item">
-          <div class="photo"><img src="fotos/omk/omk-kit-vertical.jpg" alt="Welcome pack de Oh My Kit con mochila a juego, con el logo OMK!"></div>
-          <figcaption><span class="m">OMK · 2026</span></figcaption>
-        </figure>
-      </div>
     </div>
   </section>
 
