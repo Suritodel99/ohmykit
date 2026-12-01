@@ -279,6 +279,12 @@ El cliente avisó de que, aunque las fotos ya eran verticales, el carrusel segu�
 - El carrusel del hero reordena sus 5 slides para que **OMK vaya primero** (antes Burger King).
 - El logo de la cabecera ("Oh My Kit!") ahora hace un *crossfade* a **"OMK!"** en cuanto se empieza a hacer scroll (umbral de 8px, por `requestAnimationFrame` igual que el resto de listeners de scroll del archivo). Implementado con dos `<span>` superpuestos (`.logo-full`/`.logo-short`) dentro de `.logo`, el visible en cada momento controlado por una clase `scrolled` en el `<header>`; el `<a>` lleva `aria-label` fijo para que el nombre accesible no cambie con la animación.
 
+### v26 — Zoetis pasa a segundo slide; nueva página "Quiénes somos"
+- Reordenado el carrusel del hero: **OMK (1º), Zoetis (2º)**, luego Burger King, CBRE, Microsoft.
+- **`quienes-somos.html`**, página nueva e independiente (mismo patrón que `aviso-legal.html`/`privacidad.html`: estilo propio autocontenido, reutiliza la paleta y el componente `.btn` de la landing). Enlazada desde la nav de `index.html` (primera, antes de "Kits") y desde los tres footers (`index.html`, `aviso-legal.html`, `privacidad.html`).
+- **El contenido es inventado**, a petición explícita del cliente ("inventate algo que cuadre"), pero construido sobre hechos ya establecidos en el proyecto, no de la nada: el origen real de la marca (kits para bodas, cumpleaños y despedidas, ver v1/sección 1) y el nombre real de la titular (Beatriz Sánchez Paniagua, ya público en el aviso legal desde v22). La narrativa de por qué se pasó a B2B exclusivo y los detalles concretos de "quién hay detrás" sí son invención a medida, pendientes de que el cliente los revise y corrija si algo no encaja con la realidad.
+- La página reutiliza la foto `fotos/omk/omk-kit-vertical.jpg` (el welcome pack propio de Oh My Kit) como imagen de apoyo, con el pie "El primer kit que montamos para nosotros mismos, no para un cliente" — refuerza la idea de que la marca empezó haciendo kits personales antes de pasarse a empresas.
+
 ## 4. Entregables (artifacts publicados)
 
 - **Landing B2B (versión actual, en producción):**

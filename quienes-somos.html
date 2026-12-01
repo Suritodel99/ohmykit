@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiénes somos — Oh My Kit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --paper:#F7EFEA; --paper-deep:#EFDFD8; --ink:#3E2A2B; --ink-soft:#7A5F60; --rule:#E0CBC4;
+    --field:#DDA7A2; --on-field:#2B1B1C; --on-field-soft:#6E4747;
+    --accent:#93453F; --btn-face:#5E3B3C; --btn-text:#F7EFEA; --btn-shadow:#DDA7A2; --btn-shadow-field:#2B1B1C;
+    --darkest:#2B1B1C; --darkest-rule:#463234; --darkest-muted:#BFA3A3;
+    --serif:'Gloock', 'Times New Roman', Georgia, serif;
+    --sans:'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --cut:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:760px; margin-inline:auto; padding-inline:clamp(20px,5vw,32px); }
+  a{ color:var(--accent); }
+
+  header{ border-bottom:1px solid var(--rule); }
+  .bar{ display:flex; align-items:center; gap:24px; padding-block:14px; max-width:760px; margin-inline:auto; padding-inline:clamp(20px,5vw,32px); }
+  .logo{ font-family:var(--serif); font-size:23px; text-decoration:none; color:var(--ink); margin-right:auto; }
+  .back{ font-size:14.5px; text-decoration:underline; text-underline-offset:4px; color:var(--ink); }
+
+  main{ padding-block:clamp(48px,8vw,80px) 0; }
+  h1{ font-family:var(--serif); font-size:clamp(38px,6vw,58px); line-height:1.04; margin:0 0 .4em; max-width:11em; }
+  .lede{ font-size:clamp(18px,2vw,21px); color:var(--ink-soft); max-width:36ch; margin:0 0 3em; }
+  h2{ font-family:var(--serif); font-size:clamp(26px,3vw,32px); margin:0 0 .6em; line-height:1.15; }
+  section.block{ margin-bottom:clamp(48px,7vw,72px); }
+  p{ margin:0 0 1.1em; }
+  p:last-child{ margin-bottom:0; }
+
+  .photo-band{ background:var(--field); color:var(--on-field); padding-block:clamp(40px,6vw,64px); margin-bottom:clamp(48px,7vw,72px); }
+  .photo-band .wrap{ display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .photo-band img{ width:100%; max-width:320px; aspect-ratio:4/5; object-fit:cover; display:block; clip-path:var(--cut); box-shadow:0 24px 40px -20px rgba(25,12,8,.4); }
+  .photo-band figcaption{ font-size:14.5px; color:var(--on-field-soft); text-align:center; max-width:34ch; }
+
+  .founder{ display:flex; gap:20px; align-items:flex-start; }
+  .founder .mark{ flex:none; width:52px; height:52px; border-radius:50%; background:var(--btn-face); color:var(--btn-text); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:20px; }
+
+  .cta{ background:var(--darkest); color:var(--paper); padding-block:clamp(56px,8vw,88px); text-align:center; }
+  .cta h2{ color:var(--paper); max-width:16em; margin-inline:auto; margin-bottom:.8em; }
+
+  .btn{ --shadow:var(--btn-shadow); position:relative; display:inline-block; text-decoration:none; isolation:isolate; cursor:pointer; border:0; padding:0; background:none; font:inherit; }
+  .btn::before{ content:""; position:absolute; inset:0; transform:translate(5px,5px); background:var(--shadow); clip-path:var(--cut); z-index:-1; }
+  .btn > span{ display:block; padding:15px 28px; background:var(--btn-face); color:var(--btn-text); clip-path:var(--cut); font-family:var(--sans); font-weight:600; font-size:15.5px; letter-spacing:.01em; line-height:1.2; transition:transform .12s ease; }
+  .btn:hover > span{ transform:translate(2px,2px); }
+  .btn:active > span{ transform:translate(5px,5px); }
+  @media (prefers-reduced-motion: reduce){ .btn > span{ transition:none; } }
+
+  footer{ background:var(--darkest); color:var(--paper); }
+  .foot-bottom{ display:flex; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; padding-block:20px 28px; font-size:13px; color:var(--darkest-muted); max-width:760px; margin-inline:auto; padding-inline:clamp(20px,5vw,32px); }
+  .foot-bottom ul{ display:flex; gap:24px; flex-wrap:wrap; padding:0; margin:0; list-style:none; }
+  .foot-bottom a{ color:var(--darkest-muted); text-decoration:none; }
+  .foot-bottom a:hover{ color:var(--paper); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">Oh My Kit!</a>
+    <a class="back" href="index.html">← Volver a la web</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>De bodas y despedidas a salas de reuniones.</h1>
+    <p class="lede">Oh My Kit empezó montando regalos para un puñado de personas. Hoy montamos kits para empresas enteras, sin perder esa costumbre de tratar cada caja como si fuera la única que vamos a hacer.</p>
+
+    <section class="block">
+      <h2>De dónde venimos</h2>
+      <p>Esto empezó con bodas, cumpleaños y despedidas de soltero: cajas pensadas para una persona y un día muy concretos, montadas a mano una a una. Nada de plantillas ni de «elige entre estas tres opciones».</p>
+      <p>Con el tiempo empezaron a llegar encargos distintos. Una empresa que quería dar la bienvenida a alguien nuevo con ese mismo cuidado. Una marca que necesitaba algo mejor que una bolsa con el logo estampado para el lanzamiento de su producto. Nos dimos cuenta de que el oficio era exactamente el mismo. Solo cambiaba quién abría la caja.</p>
+    </section>
+  </div>
+
+  <figure class="photo-band">
+    <div class="wrap">
+      <img src="fotos/omk/omk-kit-vertical.jpg" alt="El welcome pack de Oh My Kit, el primero que hicimos para nosotros mismos">
+      <figcaption>El primer kit que montamos para nosotros mismos, no para un cliente.</figcaption>
+    </div>
+  </figure>
+
+  <div class="wrap">
+    <section class="block">
+      <h2>Por qué solo empresas, ahora</h2>
+      <p>Decidimos dejar de vender kits sueltos a particulares y centrarnos solo en empresas. No porque se nos diera peor lo personal, sino porque es justo lo contrario: aplicamos ese mismo criterio a cada kit de empresa que antes reservábamos para una boda. Nada de catálogo cerrado ni de mínimos de 100 unidades sin preguntar primero qué celebráis. Cada kit se piensa para una fecha y una ocasión concretas, y no se vuelve a repetir.</p>
+    </section>
+
+    <section class="block founder">
+      <div class="mark" aria-hidden="true">BSP</div>
+      <div>
+        <h2>Quién hay detrás</h2>
+        <p>Oh My Kit lo lleva Beatriz Sánchez Paniagua, que empezó montando cajas a mano en su propia mesa y sigue revisando cada kit antes de que salga por la puerta — cueste lo que cueste escalarlo.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>¿Tienes un evento o una campaña en marcha?</h2>
+      <a class="btn" href="index.html#contacto"><span>Pedir propuesta</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-bottom">
+    <span>© 2026 Oh My Kit!</span>
+    <ul>
+      <li><a href="quienes-somos.html">Quiénes somos</a></li>
+      <li><a href="aviso-legal.html">Aviso legal</a></li>
+      <li><a href="privacidad.html">Privacidad</a></li>
+      <li><a href="#">Instagram</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
