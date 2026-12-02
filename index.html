@@ -310,9 +310,22 @@
   .form-note{ font-size:13.5px; color:var(--on-field-soft); }
   .form-note a{ text-decoration:underline; text-underline-offset:3px; color:inherit; }
   .form-note a:hover{ color:var(--on-field); }
-  .form-status{ grid-column:1 / -1; margin-top:4px; font-size:16px; font-weight:600; }
-  .form-status[data-state="error"]{ text-decoration:underline; }
+  .field-error{ margin:6px 0 0; font-size:13px; font-weight:600; color:var(--accent); }
+  .field-error:empty{ display:none; }
+
+  /* --- Mensaje tras enviar: mientras el formulario sigue visible (p.ej. un
+     error, que no vacía el espacio) se queda como una nota discreta; cuando
+     el envío ha ido bien (.form.is-sent) pasa a ocupar toda la caja de la
+     tarjeta, centrado, con el mismo corte de esquina que el resto de la web. */
+  .form-status{ grid-column:1 / -1; margin-top:4px; }
+  .form-status-title{ margin:0; font-size:16px; font-weight:700; }
+  .form-status-body{ margin:4px 0 0; font-size:15px; font-weight:400; color:var(--on-field-soft); }
+  .form-status[data-state="error"] .form-status-title{ color:var(--accent); }
   .form.is-sent .field, .form.is-sent .form-end{ display:none; }
+  .form.is-sent .form-status{ grid-column:1 / -1; text-align:center; background:var(--label); color:var(--on-field);
+    padding:clamp(36px,7vw,56px) clamp(24px,5vw,40px); clip-path:var(--cut); }
+  .form.is-sent .form-status-title{ font-family:var(--serif); font-weight:var(--display-weight); font-size:clamp(25px,3vw,32px); }
+  .form.is-sent .form-status-body{ margin-top:.5em; font-size:17px; color:var(--on-field-soft); max-width:34ch; margin-inline:auto; }
   .btn[disabled]{ cursor:default; opacity:.7; }
 
   footer{ background:var(--darkest); color:var(--paper); }
@@ -724,7 +737,7 @@
         <p>Con la fecha, el tipo de evento y cuántas personas lo van a recibir ya podemos preparar una primera propuesta.</p>
         <p class="direct">¿Prefieres el correo? <a href="mailto:hola@ohmykit.com">hola@ohmykit.com</a></p>
       </div>
-      <form class="form" id="contact-form">
+      <form class="form" id="contact-form" novalidate>
         <input type="hidden" name="access_key" value="97016217-4f65-4660-8f2a-9fa0108ea404">
         <input type="hidden" name="subject" value="Nueva solicitud de propuesta — Oh My Kit">
         <input type="hidden" name="from_name" value="Formulario de ohmykit.com">
@@ -732,6 +745,7 @@
         <div class="field">
           <label for="f-nombre">Nombre</label>
           <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
+          <p class="field-error"></p>
         </div>
         <div class="field">
           <label for="f-empresa">Empresa</label>
@@ -740,6 +754,7 @@
         <div class="field full">
           <label for="f-email">Email de trabajo</label>
           <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <p class="field-error"></p>
         </div>
         <div class="field">
           <label for="f-fecha">Fecha aproximada</label>
@@ -752,12 +767,16 @@
         <div class="field full">
           <label for="f-mensaje">Cuéntanos más</label>
           <textarea id="f-mensaje" name="mensaje" placeholder="Tipo de evento, qué te gustaría que llevara, referencias..." required></textarea>
+          <p class="field-error"></p>
         </div>
         <div class="form-end">
           <button class="btn" type="submit"><span>Pedir propuesta</span></button>
           <p class="form-note">Al enviar este formulario aceptas nuestra <a href="privacidad.html">política de privacidad</a>.</p>
         </div>
-        <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+        <div class="form-status" id="form-status" role="status" aria-live="polite" hidden>
+          <p class="form-status-title" id="form-status-title"></p>
+          <p class="form-status-body" id="form-status-body"></p>
+        </div>
       </form>
     </div>
   </section>
@@ -815,10 +834,42 @@
     var btn = form.querySelector('button[type="submit"]'),
         btnSpan = btn.querySelector('span'),
         status = document.getElementById('form-status'),
+        statusTitle = document.getElementById('form-status-title'),
+        statusBody = document.getElementById('form-status-body'),
         textoInicial = btnSpan.textContent;
+
+    // Validación de los campos obligatorios: nada de avisar mientras se
+    // escribe (es lo que molestaba del aviso nativo del navegador). Solo se
+    // muestra el error al salir del campo (blur) si falta algo, y se borra
+    // en cuanto el campo pasa a ser válido — incluso mientras se sigue
+    // escribiendo, porque quitar un aviso nunca interrumpe a nadie.
+    var requeridos = Array.prototype.slice.call(form.querySelectorAll('[required]'));
+    function mensajeError(campo){
+      if(campo.validity.valueMissing) return 'Este campo es obligatorio.';
+      if(campo.validity.typeMismatch) return 'Revisa el formato del email.';
+      return '';
+    }
+    function valida(campo, mostrar){
+      var error = campo.parentNode.querySelector('.field-error');
+      if(!error) return campo.validity.valid;
+      if(campo.validity.valid){ error.textContent = ''; }
+      else if(mostrar){ error.textContent = mensajeError(campo); }
+      return campo.validity.valid;
+    }
+    requeridos.forEach(function(campo){
+      campo.addEventListener('blur', function(){ valida(campo, true); });
+      campo.addEventListener('input', function(){ valida(campo, false); });
+    });
 
     form.addEventListener('submit', function(e){
       e.preventDefault();
+
+      var primerInvalido = null;
+      requeridos.forEach(function(campo){
+        if(!valida(campo, true) && !primerInvalido) primerInvalido = campo;
+      });
+      if(primerInvalido){ primerInvalido.focus(); return; }
+
       btn.disabled = true;
       btnSpan.textContent = 'Enviando…';
       status.hidden = true;
@@ -833,11 +884,13 @@
         .then(function(res){
           if(res.ok){
             form.classList.add('is-sent');
-            status.textContent = 'Gracias — hemos recibido tu solicitud. Te escribimos pronto a tu email de trabajo.';
+            statusTitle.textContent = 'Recibido.';
+            statusBody.textContent = 'Te escribimos pronto a tu email de trabajo con los siguientes pasos.';
             status.hidden = false;
           } else {
             status.setAttribute('data-state', 'error');
-            status.textContent = 'No se ha podido enviar. Prueba otra vez o escríbenos a hola@ohmykit.com.';
+            statusTitle.textContent = 'No se ha podido enviar.';
+            statusBody.textContent = 'Prueba otra vez o escríbenos a hola@ohmykit.com.';
             status.hidden = false;
             btn.disabled = false;
             btnSpan.textContent = textoInicial;
@@ -845,7 +898,8 @@
         })
         .catch(function(){
           status.setAttribute('data-state', 'error');
-          status.textContent = 'No se ha podido enviar. Prueba otra vez o escríbenos a hola@ohmykit.com.';
+          statusTitle.textContent = 'No se ha podido enviar.';
+          statusBody.textContent = 'Prueba otra vez o escríbenos a hola@ohmykit.com.';
           status.hidden = false;
           btn.disabled = false;
           btnSpan.textContent = textoInicial;
