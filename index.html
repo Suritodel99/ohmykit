@@ -3,7 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oh My Kit B2B</title>
+<title>Oh My Kit — Kits corporativos a medida para empresas</title>
+<meta name="description" content="Diseñamos y montamos a mano kits para lanzamientos, ferias, convenciones y campañas de marketing. Cada kit se piensa para una fecha concreta y no se vuelve a repetir.">
+<link rel="canonical" href="https://ohmykit.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oh My Kit">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://ohmykit.com/">
+<meta property="og:title" content="Oh My Kit — Kits corporativos a medida para empresas">
+<meta property="og:description" content="Diseñamos y montamos a mano kits para lanzamientos, ferias, convenciones y campañas de marketing. Cada kit se piensa para una fecha concreta y no se vuelve a repetir.">
+<meta property="og:image" content="https://ohmykit.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Oh My Kit — Kits corporativos a medida para empresas">
+<meta name="twitter:description" content="Diseñamos y montamos a mano kits para lanzamientos, ferias, convenciones y campañas de marketing.">
+<meta name="twitter:image" content="https://ohmykit.com/og-image.jpg">
+<meta name="theme-color" content="#F7EFEA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
   /* ------------------------------------------------------------------
@@ -14,7 +31,7 @@
      ------------------------------------------------------------------ */
   :root{
     --paper:#F7EFEA; --paper-deep:#EFDFD8; --label:#FFFAF7;
-    --ink:#3E2A2B; --ink-deep:#2B1B1C; --ink-soft:#7A5F60;
+    --ink:#3E2A2B; --ink-deep:#2B1B1C; --ink-soft:#785D5E;
     --rule:#E0CBC4; --faint:#B5999A; --hatch:#E6D0CA;
     --field:#DDA7A2; --on-field:#2B1B1C; --on-field-soft:#6E4747;
     --accent:#93453F;
@@ -165,7 +182,7 @@
   .sec-intro h2{ font-size:calc(clamp(34px,4.4vw,58px) * var(--display-scale)); line-height:1.02; max-width:11em; }
   .sec-intro p{ color:var(--ink-soft); max-width:36ch; }
   .index-head{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.8fr); gap:16px 40px; padding-block:12px; border-top:1.5px solid var(--ink); border-bottom:1px solid var(--rule); }
-  .index-head span{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); }
+  .index-head span{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); }
   .row{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.8fr); gap:16px 40px; padding-block:30px; border-bottom:1px solid var(--rule); align-items:baseline; }
   .row h3{ font-size:clamp(24px,2.5vw,32px); line-height:1.1; }
   .row p{ color:var(--ink-soft); font-size:16px; }
@@ -183,7 +200,7 @@
      ---------------------------------------------------------------------- */
   .build{ background:var(--paper-deep); }
   .build-track{ position:relative; height:220vh; }  /* sube o baja este valor para alargar o acortar el scroll */
-  .build-stage{ position:sticky; top:0; height:100vh; overflow:hidden;
+  .build-stage{ position:sticky; top:0; height:100vh; height:100dvh; overflow:hidden;
     display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
     padding:clamp(60px,9vh,110px) 20px clamp(40px,6vh,72px); }
   .build-head{ text-align:center; max-width:19em; }
@@ -289,7 +306,10 @@
   .field textarea{ resize:vertical; min-height:92px; line-height:1.5; }
   .field input::placeholder, .field textarea::placeholder{ color:var(--on-field-soft); opacity:1; }
   .field input:focus, .field textarea:focus{ outline:none; border-bottom-width:3px; padding-bottom:8.5px; }
-  .form-end{ grid-column:1 / -1; margin-top:6px; }
+  .form-end{ grid-column:1 / -1; margin-top:6px; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  .form-note{ font-size:13.5px; color:var(--on-field-soft); }
+  .form-note a{ text-decoration:underline; text-underline-offset:3px; color:inherit; }
+  .form-note a:hover{ color:var(--on-field); }
   .form-status{ grid-column:1 / -1; margin-top:4px; font-size:16px; font-weight:600; }
   .form-status[data-state="error"]{ text-decoration:underline; }
   .form.is-sent .field, .form.is-sent .form-end{ display:none; }
@@ -316,6 +336,36 @@
     .process-head{ position:static; }
     .story blockquote, .story cite{ margin-left:0; }
   }
+  /* --- Modo muestra: botón oculto para probar paletas de color ----------
+     Pensado para uso interno (nosotros/Bea), no para el visitante: por eso
+     el punto de activación es casi invisible por defecto y solo se insinúa
+     al pasar el ratón. No toca tipografías, solo los 24 colores de :root,
+     y nunca cambia qué paleta se sirve por defecto (eso sigue siendo Rosa
+     empolvado, fijado en el :root de arriba) — es solo una vista previa en
+     el propio navegador, se pierde al recargar la página. */
+  .paleta-dot{ position:fixed; right:14px; bottom:14px; z-index:50; width:14px; height:14px; padding:0;
+    border:0; border-radius:50%; background:var(--ink); opacity:.08; cursor:pointer; transition:opacity .2s; }
+  .paleta-dot:hover, .paleta-dot:focus-visible{ opacity:.6; }
+  .paleta-panel{ position:fixed; right:14px; bottom:36px; z-index:50; width:248px; max-width:calc(100vw - 28px);
+    background:var(--label); color:var(--ink); border:1.5px solid var(--ink); border-radius:4px;
+    box-shadow:0 12px 28px -10px rgba(0,0,0,.35); font-family:var(--mono); font-size:12.5px; }
+  .paleta-panel-head{ display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:10px 12px; border-bottom:1px solid var(--rule); font-weight:500; letter-spacing:.02em; }
+  .paleta-panel-head button{ border:0; background:none; cursor:pointer; color:var(--ink-soft); font:inherit; font-size:14px; line-height:1; padding:2px; }
+  .paleta-panel-head button:hover{ color:var(--accent); }
+  .paleta-lista{ list-style:none; margin:0; padding:8px; display:flex; flex-direction:column; gap:4px; max-height:260px; overflow-y:auto; }
+  .paleta-lista li{ display:block; }
+  .paleta-opcion{ width:100%; display:flex; align-items:center; gap:9px; border:1px solid transparent; background:none;
+    cursor:pointer; padding:7px 8px; border-radius:3px; font:inherit; color:var(--ink); text-align:left; }
+  .paleta-opcion:hover{ background:var(--paper-deep); }
+  .paleta-opcion[aria-pressed="true"]{ border-color:var(--ink); font-weight:600; }
+  .paleta-swatches{ display:flex; flex:none; }
+  .paleta-swatches i{ display:block; width:13px; height:13px; margin-left:-4px; border-radius:50%; box-shadow:0 0 0 1.5px var(--label); }
+  .paleta-swatches i:first-child{ margin-left:0; }
+  .paleta-reset{ display:block; width:calc(100% - 16px); margin:4px 8px 10px; padding:8px; border:1px solid var(--rule);
+    background:none; border-radius:3px; cursor:pointer; font:inherit; color:var(--ink-soft); }
+  .paleta-reset:hover{ color:var(--accent); border-color:var(--accent); }
+
   @media (max-width: 640px){
     .nav{ display:none; }
     .steps li{ grid-template-columns:64px minmax(0,1fr); gap:6px 18px; }
@@ -681,7 +731,7 @@
         <input type="checkbox" name="botcheck" class="botcheck" style="display:none" tabindex="-1" autocomplete="off">
         <div class="field">
           <label for="f-nombre">Nombre</label>
-          <input id="f-nombre" name="nombre" type="text" autocomplete="name">
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
         </div>
         <div class="field">
           <label for="f-empresa">Empresa</label>
@@ -689,7 +739,7 @@
         </div>
         <div class="field full">
           <label for="f-email">Email de trabajo</label>
-          <input id="f-email" name="email" type="email" autocomplete="email">
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
           <label for="f-fecha">Fecha aproximada</label>
@@ -701,10 +751,11 @@
         </div>
         <div class="field full">
           <label for="f-mensaje">Cuéntanos más</label>
-          <textarea id="f-mensaje" name="mensaje" placeholder="Tipo de evento, qué te gustaría que llevara, referencias..."></textarea>
+          <textarea id="f-mensaje" name="mensaje" placeholder="Tipo de evento, qué te gustaría que llevara, referencias..." required></textarea>
         </div>
         <div class="form-end">
           <button class="btn" type="submit"><span>Pedir propuesta</span></button>
+          <p class="form-note">Al enviar este formulario aceptas nuestra <a href="privacidad.html">política de privacidad</a>.</p>
         </div>
         <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
       </form>
@@ -712,6 +763,16 @@
   </section>
 
 </main>
+
+<button type="button" id="paleta-dot" class="paleta-dot" aria-label="Modo muestra: probar paletas de color (uso interno)" aria-haspopup="true" aria-expanded="false" aria-controls="paleta-panel" title="Modo muestra"></button>
+<div id="paleta-panel" class="paleta-panel" hidden>
+  <div class="paleta-panel-head">
+    <span>Modo muestra — paletas</span>
+    <button type="button" id="paleta-cerrar" aria-label="Cerrar">✕</button>
+  </div>
+  <ul class="paleta-lista" id="paleta-lista"></ul>
+  <button type="button" id="paleta-reset" class="paleta-reset">Restablecer paleta actual</button>
+</div>
 
 <footer>
   <div class="wrap foot-top">
@@ -1039,6 +1100,130 @@
     car.addEventListener('focusin', function(){ clearInterval(timer); });
     car.addEventListener('focusout', function(e){ if(!car.contains(e.relatedTarget)) reiniciar(); });
     ir(0); reiniciar();
+  })();
+
+  // --- Modo muestra: probar paletas de color (botón oculto, uso interno) -
+  // Solo cambia los 24 colores de :root, nunca la tipografía. No persiste
+  // entre recargas: la paleta por defecto que ve cualquier visitante sigue
+  // siendo "Rosa empolvado", la del :root del CSS de arriba.
+  (function(){
+    var dot   = document.getElementById('paleta-dot'),
+        panel = document.getElementById('paleta-panel'),
+        lista = document.getElementById('paleta-lista'),
+        cerrar = document.getElementById('paleta-cerrar'),
+        reset  = document.getElementById('paleta-reset'),
+        root   = document.documentElement;
+    if(!dot || !panel) return;
+
+    var PALETAS = {
+      rosa: { nombre:'Rosa empolvado (actual)', vars:{
+        '--paper':'#F7EFEA', '--paper-deep':'#EFDFD8', '--label':'#FFFAF7',
+        '--ink':'#3E2A2B', '--ink-deep':'#2B1B1C', '--ink-soft':'#785D5E',
+        '--rule':'#E0CBC4', '--faint':'#B5999A', '--hatch':'#E6D0CA',
+        '--field':'#DDA7A2', '--on-field':'#2B1B1C', '--on-field-soft':'#6E4747',
+        '--accent':'#93453F',
+        '--btn-face':'#5E3B3C', '--btn-text':'#F7EFEA', '--btn-shadow':'#DDA7A2', '--btn-shadow-field':'#2B1B1C',
+        '--dark':'#4A3032', '--dark-rule':'#664A4C', '--on-dark':'#E3CFCC', '--dark-accent':'#EDB5AF',
+        '--darkest':'#2B1B1C', '--darkest-rule':'#463234', '--darkest-muted':'#BFA3A3'
+      }},
+      lacre: { nombre:'Lacre', vars:{
+        '--paper':'#F3EADB', '--paper-deep':'#E9DAC3', '--label':'#FBF6EC',
+        '--ink':'#33201A', '--ink-deep':'#22140F', '--ink-soft':'#6F564A',
+        '--rule':'#D8C5AB', '--faint':'#A8907A', '--hatch':'#DDC8AC',
+        '--field':'#9E2F28', '--on-field':'#FBF1E6', '--on-field-soft':'#E9BFB5',
+        '--accent':'#9E2F28',
+        '--btn-face':'#33201A', '--btn-text':'#F3EADB', '--btn-shadow':'#9E2F28', '--btn-shadow-field':'#F3EADB',
+        '--dark':'#33201A', '--dark-rule':'#54392E', '--on-dark':'#D8C4B2', '--dark-accent':'#E07A6B',
+        '--darkest':'#22140F', '--darkest-rule':'#3E2A22', '--darkest-muted':'#B39C8C'
+      }},
+      kraft: { nombre:'Kraft y cereza', vars:{
+        '--paper':'#F4EEE6', '--paper-deep':'#E8DCCB', '--label':'#FBF7F1',
+        '--ink':'#2E231C', '--ink-deep':'#1F1712', '--ink-soft':'#6B5A4C',
+        '--rule':'#D6C7B3', '--faint':'#A8957F', '--hatch':'#DDCDB6',
+        '--field':'#C49A6C', '--on-field':'#1F1712', '--on-field-soft':'#5A4330',
+        '--accent':'#A32E3A',
+        '--btn-face':'#A32E3A', '--btn-text':'#FBF7F1', '--btn-shadow':'#2E231C', '--btn-shadow-field':'#1F1712',
+        '--dark':'#2E231C', '--dark-rule':'#4B3D32', '--on-dark':'#D8CBBB', '--dark-accent':'#E0707A',
+        '--darkest':'#1F1712', '--darkest-rule':'#3A2E25', '--darkest-muted':'#AE9D8B'
+      }},
+      miel: { nombre:'Miel y lino', vars:{
+        '--paper':'#F5EFE3', '--paper-deep':'#EBE1CD', '--label':'#FCF8F0',
+        '--ink':'#33291B', '--ink-deep':'#221B10', '--ink-soft':'#6E614B',
+        '--rule':'#D9CCB2', '--faint':'#ADA084', '--hatch':'#E0D3B8',
+        '--field':'#D9A441', '--on-field':'#221B10', '--on-field-soft':'#5E4A1C',
+        '--accent':'#7D5A10',
+        '--btn-face':'#4A3B24', '--btn-text':'#F5EFE3', '--btn-shadow':'#D9A441', '--btn-shadow-field':'#221B10',
+        '--dark':'#3A2F1F', '--dark-rule':'#574A35', '--on-dark':'#DDD1BA', '--dark-accent':'#E3B458',
+        '--darkest':'#221B10', '--darkest-rule':'#3F3424', '--darkest-muted':'#B3A68B'
+      }},
+      calabaza: { nombre:'Calabaza y chocolate', vars:{
+        '--paper':'#F7EEDF', '--paper-deep':'#F1E2CB', '--label':'#FBF6EE',
+        '--ink':'#3B2418', '--ink-deep':'#2A170E', '--ink-soft':'#7C5A44',
+        '--rule':'#DCC7AE', '--faint':'#B09378', '--hatch':'#E6D2B8',
+        '--field':'#D97B2E', '--on-field':'#2A170E', '--on-field-soft':'#6E3D17',
+        '--accent':'#A85D1E',
+        '--btn-face':'#5C3A25', '--btn-text':'#F7EEDF', '--btn-shadow':'#D97B2E', '--btn-shadow-field':'#2A170E',
+        '--dark':'#3B2418', '--dark-rule':'#5A4032', '--on-dark':'#D9C3AE', '--dark-accent':'#D97B2E',
+        '--darkest':'#2A170E', '--darkest-rule':'#4A3226', '--darkest-muted':'#B89C84'
+      }}
+    };
+
+    var activa = 'rosa';
+
+    Object.keys(PALETAS).forEach(function(key){
+      var p = PALETAS[key],
+          li = document.createElement('li'),
+          btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'paleta-opcion';
+      btn.dataset.paleta = key;
+      btn.setAttribute('aria-pressed', String(key === activa));
+      var swatches = document.createElement('span');
+      swatches.className = 'paleta-swatches';
+      ['--accent', '--field', '--dark', '--paper'].forEach(function(v){
+        var i = document.createElement('i');
+        i.style.background = p.vars[v];
+        swatches.appendChild(i);
+      });
+      var label = document.createElement('span');
+      label.textContent = p.nombre;
+      btn.appendChild(swatches);
+      btn.appendChild(label);
+      btn.addEventListener('click', function(){ aplica(key); });
+      li.appendChild(btn);
+      lista.appendChild(li);
+    });
+
+    function aplica(key){
+      var p = PALETAS[key];
+      if(!p) return;
+      Object.keys(p.vars).forEach(function(v){ root.style.setProperty(v, p.vars[v]); });
+      activa = key;
+      Array.prototype.forEach.call(lista.querySelectorAll('.paleta-opcion'), function(b){
+        b.setAttribute('aria-pressed', String(b.dataset.paleta === key));
+      });
+    }
+
+    function restablece(){
+      Object.keys(PALETAS.rosa.vars).forEach(function(v){ root.style.removeProperty(v); });
+      activa = 'rosa';
+      Array.prototype.forEach.call(lista.querySelectorAll('.paleta-opcion'), function(b){
+        b.setAttribute('aria-pressed', String(b.dataset.paleta === 'rosa'));
+      });
+    }
+
+    function abre(){ panel.hidden = false; dot.setAttribute('aria-expanded', 'true'); }
+    function cierra(){ panel.hidden = true; dot.setAttribute('aria-expanded', 'false'); dot.focus(); }
+
+    dot.addEventListener('click', function(){ panel.hidden ? abre() : cierra(); });
+    cerrar.addEventListener('click', cierra);
+    reset.addEventListener('click', restablece);
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !panel.hidden) cierra(); });
+    document.addEventListener('click', function(e){
+      if(panel.hidden || panel.contains(e.target) || e.target === dot) return;
+      panel.hidden = true;
+      dot.setAttribute('aria-expanded', 'false');
+    });
   })();
 </script>
 </body>
