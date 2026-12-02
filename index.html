@@ -945,6 +945,14 @@
       // se mueve con la escala: si no, las piezas aterrizarían al lado.
       var destinoY = 0.1406 * caja.clientWidth * escala;
 
+      // El titular se despide pronto (no espera a que acabe el montaje):
+      // empieza a subir y desvanecerse a partir del 15% del recorrido y ya
+      // ha desaparecido del todo para el 60%, bastante antes de que se
+      // cierre la solapa o aparezca el logo.
+      var salida = suaviza(limita((p - 0.15) / 0.45));
+      head.style.opacity = (1 - salida).toFixed(2);
+      head.style.transform = 'translateY(' + (-36 * salida).toFixed(1) + 'px)';
+
       piezas.forEach(function(el, i){
         var t = suaviza(limita((p - i * 0.05) / 0.33)),
             r = orig[i][1] < 0 ? arriba : abajo,
