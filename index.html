@@ -1171,159 +1171,144 @@
 
     var PALETAS = {
       rosa: { nombre:'Rosa empolvado (actual)', vars:{
-        '--paper':'#F7EFEA', '--paper-deep':'#EFDFD8', '--label':'#FFFAF7',
-        '--ink':'#3E2A2B', '--ink-deep':'#2B1B1C', '--ink-soft':'#785D5E',
-        '--rule':'#E0CBC4', '--faint':'#B5999A', '--hatch':'#E6D0CA',
-        '--field':'#DDA7A2', '--on-field':'#2B1B1C', '--on-field-soft':'#6E4747',
-        '--accent':'#93453F',
-        '--btn-face':'#5E3B3C', '--btn-text':'#F7EFEA', '--btn-shadow':'#DDA7A2', '--btn-shadow-field':'#2B1B1C',
-        '--dark':'#4A3032', '--dark-rule':'#664A4C', '--on-dark':'#E3CFCC', '--dark-accent':'#EDB5AF',
-        '--darkest':'#2B1B1C', '--darkest-rule':'#463234', '--darkest-muted':'#BFA3A3'
+        '--paper':'#F4EEEE', '--paper-deep':'#E9D9D8', '--label':'#FAF8F8', '--ink':'#30201F', '--ink-deep':'#211514', '--ink-soft':'#7D5754', '--rule':'#DBCBC9', '--faint':'#AF6F6A', '--hatch':'#E0D0CF',
+        '--field':'#DDA7A2', '--on-field':'#2B1B1C', '--on-field-soft':'#6E4747', '--accent':'#93453F',
+        '--btn-face':'#532B28', '--btn-text':'#F7EFEA', '--btn-shadow':'#DDA7A2', '--btn-shadow-field':'#211514',
+        '--dark':'#362423', '--dark-rule':'#4E3634', '--on-dark':'#D2C7C6', '--dark-accent':'#EDB5AF',
+        '--darkest':'#211514', '--darkest-rule':'#3E2C2B', '--darkest-muted':'#A89694'
       }},
       lacre: { nombre:'Lacre', vars:{
-        '--paper':'#F3EADB', '--paper-deep':'#E9DAC3', '--label':'#FBF6EC',
-        '--ink':'#33201A', '--ink-deep':'#22140F', '--ink-soft':'#6F564A',
-        '--rule':'#D8C5AB', '--faint':'#A8907A', '--hatch':'#DDC8AC',
-        '--field':'#9E2F28', '--on-field':'#FBF1E6', '--on-field-soft':'#E9BFB5',
-        '--accent':'#9E2F28',
-        '--btn-face':'#33201A', '--btn-text':'#F3EADB', '--btn-shadow':'#9E2F28', '--btn-shadow-field':'#F3EADB',
-        '--dark':'#33201A', '--dark-rule':'#54392E', '--on-dark':'#D8C4B2', '--dark-accent':'#E07A6B',
-        '--darkest':'#22140F', '--darkest-rule':'#3E2A22', '--darkest-muted':'#B39C8C'
+        '--paper':'#F4EEEE', '--paper-deep':'#E9D9D8', '--label':'#FAF8F8', '--ink':'#30201F', '--ink-deep':'#211514', '--ink-soft':'#7D5654', '--rule':'#DBCBC9', '--faint':'#AF6E6A', '--hatch':'#E0D0CF',
+        '--field':'#9E2F28', '--on-field':'#FBF1E6', '--on-field-soft':'#E9BFB5', '--accent':'#9E2F28',
+        '--btn-face':'#30201F', '--btn-text':'#F3EADB', '--btn-shadow':'#9E2F28', '--btn-shadow-field':'#F4EEEE',
+        '--dark':'#362423', '--dark-rule':'#4E3634', '--on-dark':'#D2C7C6', '--dark-accent':'#E07A6B',
+        '--darkest':'#211514', '--darkest-rule':'#3E2C2B', '--darkest-muted':'#A89694'
       }},
       kraft: { nombre:'Kraft y cereza', vars:{
-        '--paper':'#F4EEE6', '--paper-deep':'#E8DCCB', '--label':'#FBF7F1',
-        '--ink':'#2E231C', '--ink-deep':'#1F1712', '--ink-soft':'#6B5A4C',
-        '--rule':'#D6C7B3', '--faint':'#A8957F', '--hatch':'#DDCDB6',
-        '--field':'#C49A6C', '--on-field':'#1F1712', '--on-field-soft':'#5A4330',
-        '--accent':'#A32E3A',
-        '--btn-face':'#A32E3A', '--btn-text':'#FBF7F1', '--btn-shadow':'#2E231C', '--btn-shadow-field':'#1F1712',
-        '--dark':'#2E231C', '--dark-rule':'#4B3D32', '--on-dark':'#D8CBBB', '--dark-accent':'#E0707A',
-        '--darkest':'#1F1712', '--darkest-rule':'#3A2E25', '--darkest-muted':'#AE9D8B'
+        '--paper':'#F4EEEF', '--paper-deep':'#E9D8DA', '--label':'#FAF8F8', '--ink':'#301F21', '--ink-deep':'#211415', '--ink-soft':'#7D5458', '--rule':'#DBC9CB', '--faint':'#AF6A71', '--hatch':'#E0CFD1',
+        '--field':'#C49A6C', '--on-field':'#1F1712', '--on-field-soft':'#5A4330', '--accent':'#A32E3A',
+        '--btn-face':'#53282C', '--btn-text':'#FBF7F1', '--btn-shadow':'#2E231C', '--btn-shadow-field':'#211415',
+        '--dark':'#362325', '--dark-rule':'#4E3437', '--on-dark':'#D2C6C7', '--dark-accent':'#E0707A',
+        '--darkest':'#211415', '--darkest-rule':'#3E2B2D', '--darkest-muted':'#A89496'
       }},
       miel: { nombre:'Miel y lino', vars:{
-        '--paper':'#F5EFE3', '--paper-deep':'#EBE1CD', '--label':'#FCF8F0',
-        '--ink':'#33291B', '--ink-deep':'#221B10', '--ink-soft':'#6E614B',
-        '--rule':'#D9CCB2', '--faint':'#ADA084', '--hatch':'#E0D3B8',
-        '--field':'#D9A441', '--on-field':'#221B10', '--on-field-soft':'#5E4A1C',
-        '--accent':'#7D5A10',
-        '--btn-face':'#4A3B24', '--btn-text':'#F5EFE3', '--btn-shadow':'#D9A441', '--btn-shadow-field':'#221B10',
-        '--dark':'#3A2F1F', '--dark-rule':'#574A35', '--on-dark':'#DDD1BA', '--dark-accent':'#E3B458',
-        '--darkest':'#221B10', '--darkest-rule':'#3F3424', '--darkest-muted':'#B3A68B'
+        '--paper':'#F4F2EE', '--paper-deep':'#E9E3D8', '--label':'#FAF9F8', '--ink':'#302B1F', '--ink-deep':'#211D14', '--ink-soft':'#6E6249', '--rule':'#DBD6C9', '--faint':'#9F8856', '--hatch':'#E0DBCF',
+        '--field':'#D9A441', '--on-field':'#221B10', '--on-field-soft':'#5E4A1C', '--accent':'#7D5A10',
+        '--btn-face':'#534528', '--btn-text':'#F5EFE3', '--btn-shadow':'#D9A441', '--btn-shadow-field':'#211D14',
+        '--dark':'#363023', '--dark-rule':'#4E4634', '--on-dark':'#D2CEC6', '--dark-accent':'#E3B458',
+        '--darkest':'#211D14', '--darkest-rule':'#3E382B', '--darkest-muted':'#A8A294'
       }},
       calabaza: { nombre:'Calabaza y chocolate', vars:{
-        '--paper':'#F7EEDF', '--paper-deep':'#F1E2CB', '--label':'#FBF6EE',
-        '--ink':'#3B2418', '--ink-deep':'#2A170E', '--ink-soft':'#7C5A44',
-        '--rule':'#DCC7AE', '--faint':'#B09378', '--hatch':'#E6D2B8',
-        '--field':'#D97B2E', '--on-field':'#2A170E', '--on-field-soft':'#6E3D17',
-        '--accent':'#A85D1E',
-        '--btn-face':'#5C3A25', '--btn-text':'#F7EEDF', '--btn-shadow':'#D97B2E', '--btn-shadow-field':'#2A170E',
-        '--dark':'#3B2418', '--dark-rule':'#5A4032', '--on-dark':'#D9C3AE', '--dark-accent':'#D97B2E',
-        '--darkest':'#2A170E', '--darkest-rule':'#4A3226', '--darkest-muted':'#B89C84'
-      }},
-      verde: { nombre:'Verde botella y crema', vars:{
-        '--paper':'#F5F1ED', '--paper-deep':'#EBE1D5', '--label':'#FAF9F7', '--ink':'#30281F', '--ink-deep':'#211B14', '--ink-soft':'#74624E', '--rule':'#DED3C7', '--faint':'#A8855D', '--hatch':'#E3D8CC',
-        '--field':'#1D724A', '--on-field':'#FAF9F7', '--on-field-soft':'#AFCFC0', '--accent':'#247B52',
-        '--btn-face':'#30281F', '--btn-text':'#F5F1ED', '--btn-shadow':'#1D724A', '--btn-shadow-field':'#F5F1ED',
-        '--dark':'#362D23', '--dark-rule':'#4E4234', '--on-dark':'#D2CCC6', '--dark-accent':'#7ECEA8',
-        '--darkest':'#211B14', '--darkest-rule':'#3E352B', '--darkest-muted':'#A89F94'
-      }},
-      azul: { nombre:'Azul medianoche y cobre', vars:{
-        '--paper':'#F5F1ED', '--paper-deep':'#EBE0D5', '--label':'#FAF9F7', '--ink':'#30281F', '--ink-deep':'#211B14', '--ink-soft':'#74614E', '--rule':'#DED2C7', '--faint':'#A98560', '--hatch':'#E3D7CC',
-        '--field':'#1D4272', '--on-field':'#FAF9F7', '--on-field-soft':'#AFBDCF', '--accent':'#346AB2',
-        '--btn-face':'#30281F', '--btn-text':'#F5F1ED', '--btn-shadow':'#1D4272', '--btn-shadow-field':'#F5F1ED',
-        '--dark':'#362D23', '--dark-rule':'#4E4134', '--on-dark':'#D2CCC6', '--dark-accent':'#CEA37E',
-        '--darkest':'#211B14', '--darkest-rule':'#3E342B', '--darkest-muted':'#A89E94'
-      }},
-      ciruela: { nombre:'Ciruela y oro viejo', vars:{
-        '--paper':'#F5F1ED', '--paper-deep':'#EBE0D5', '--label':'#FAF9F7', '--ink':'#30271F', '--ink-deep':'#211A14', '--ink-soft':'#74604E', '--rule':'#DED2C7', '--faint':'#A98260', '--hatch':'#E3D7CC',
-        '--field':'#682768', '--on-field':'#FAF9F7', '--on-field-soft':'#CFAFCF', '--accent':'#A145A1',
-        '--btn-face':'#30271F', '--btn-text':'#F5F1ED', '--btn-shadow':'#682768', '--btn-shadow-field':'#F5F1ED',
-        '--dark':'#362C23', '--dark-rule':'#4E4034', '--on-dark':'#D2CCC6', '--dark-accent':'#CEB67E',
-        '--darkest':'#211A14', '--darkest-rule':'#3E342B', '--darkest-muted':'#A89D94'
-      }},
-      pizarra: { nombre:'Pizarra y coral quemado', vars:{
-        '--paper':'#F5F0ED', '--paper-deep':'#EBDED5', '--label':'#FAF8F7', '--ink':'#30261F', '--ink-deep':'#211914', '--ink-soft':'#775F50', '--rule':'#DED0C7', '--faint':'#AB8063', '--hatch':'#E3D5CC',
-        '--field':'#2E4C60', '--on-field':'#FAF8F7', '--on-field-soft':'#AFC2CF', '--accent':'#496F88',
-        '--btn-face':'#30261F', '--btn-text':'#F5F0ED', '--btn-shadow':'#2E4C60', '--btn-shadow-field':'#F5F0ED',
-        '--dark':'#362B23', '--dark-rule':'#4E3E34', '--on-dark':'#D2CBC6', '--dark-accent':'#CE8C7E',
-        '--darkest':'#211914', '--darkest-rule':'#3E322B', '--darkest-muted':'#A89C94'
-      }},
-      granate: { nombre:'Granate y arena', vars:{
-        '--paper':'#F5F1ED', '--paper-deep':'#EBE2D5', '--label':'#FAF9F7', '--ink':'#30291F', '--ink-deep':'#211C14', '--ink-soft':'#74634E', '--rule':'#DED4C7', '--faint':'#A68559', '--hatch':'#E3D9CC',
-        '--field':'#721D24', '--on-field':'#FAF9F7', '--on-field-soft':'#CFAFB2', '--accent':'#B2343E',
-        '--btn-face':'#30291F', '--btn-text':'#F5F1ED', '--btn-shadow':'#721D24', '--btn-shadow-field':'#F5F1ED',
-        '--dark':'#362E23', '--dark-rule':'#4E4334', '--on-dark':'#D2CDC6', '--dark-accent':'#D1858B',
-        '--darkest':'#211C14', '--darkest-rule':'#3E362B', '--darkest-muted':'#A89F94'
-      }},
-      oliva: { nombre:'Oliva y hueso', vars:{
-        '--paper':'#F5F3ED', '--paper-deep':'#EBE7D5', '--label':'#FAF9F7', '--ink':'#302D1F', '--ink-deep':'#211F14', '--ink-soft':'#6E6749', '--rule':'#DED9C7', '--faint':'#988A52', '--hatch':'#E3DECC',
-        '--field':'#67721D', '--on-field':'#FAF9F7', '--on-field-soft':'#CBCFAF', '--accent':'#687321',
-        '--btn-face':'#302D1F', '--btn-text':'#F5F3ED', '--btn-shadow':'#67721D', '--btn-shadow-field':'#F5F3ED',
-        '--dark':'#363323', '--dark-rule':'#4E4934', '--on-dark':'#D2D0C6', '--dark-accent':'#C3CE7E',
-        '--darkest':'#211F14', '--darkest-rule':'#3E3A2B', '--darkest-muted':'#A8A494'
-      }},
-      mostaza: { nombre:'Mostaza y antracita', vars:{
-        '--paper':'#F5F2ED', '--paper-deep':'#EBE4D5', '--label':'#FAF9F7', '--ink':'#302A1F', '--ink-deep':'#211D14', '--ink-soft':'#71654B', '--rule':'#DED6C7', '--faint':'#A28957', '--hatch':'#E3DBCC',
-        '--field':'#E0C585', '--on-field':'#211D14', '--on-field-soft':'#71613D', '--accent':'#826726',
-        '--btn-face':'#494131', '--btn-text':'#F5F2ED', '--btn-shadow':'#E0C585', '--btn-shadow-field':'#211D14',
-        '--dark':'#363023', '--dark-rule':'#4E4534', '--on-dark':'#D2CEC6', '--dark-accent':'#CEB67E',
-        '--darkest':'#211D14', '--darkest-rule':'#3E372B', '--darkest-muted':'#A8A194'
-      }},
-      vino: { nombre:'Vino y pergamino', vars:{
-        '--paper':'#F5F2ED', '--paper-deep':'#EBE3D5', '--label':'#FAF9F7', '--ink':'#30291F', '--ink-deep':'#211C14', '--ink-soft':'#71624B', '--rule':'#DED5C7', '--faint':'#A68759', '--hatch':'#E3DACC',
-        '--field':'#68274A', '--on-field':'#FAF9F7', '--on-field-soft':'#CFAFC0', '--accent':'#A14576',
-        '--btn-face':'#30291F', '--btn-text':'#F5F2ED', '--btn-shadow':'#68274A', '--btn-shadow-field':'#F5F2ED',
-        '--dark':'#362F23', '--dark-rule':'#4E4434', '--on-dark':'#D2CDC6', '--dark-accent':'#CF81AB',
-        '--darkest':'#211C14', '--darkest-rule':'#3E362B', '--darkest-muted':'#A8A094'
-      }},
-      turquesa: { nombre:'Turquesa apagado y tierra', vars:{
-        '--paper':'#F5F1ED', '--paper-deep':'#EBE0D5', '--label':'#FAF9F7', '--ink':'#30281F', '--ink-deep':'#211B14', '--ink-soft':'#74614E', '--rule':'#DED2C7', '--faint':'#A98560', '--hatch':'#E3D7CC',
-        '--field':'#2E5B60', '--on-field':'#FAF9F7', '--on-field-soft':'#AFCCCF', '--accent':'#42757B',
-        '--btn-face':'#30281F', '--btn-text':'#F5F1ED', '--btn-shadow':'#2E5B60', '--btn-shadow-field':'#F5F1ED',
-        '--dark':'#362D23', '--dark-rule':'#4E4134', '--on-dark':'#D2CCC6', '--dark-accent':'#7EC6CE',
-        '--darkest':'#211B14', '--darkest-rule':'#3E342B', '--darkest-muted':'#A89E94'
-      }},
-      berenjena: { nombre:'Berenjena y melocotón', vars:{
-        '--paper':'#F5F0ED', '--paper-deep':'#EBDFD5', '--label':'#FAF8F7', '--ink':'#30261F', '--ink-deep':'#211A14', '--ink-soft':'#745E4E', '--rule':'#DED1C7', '--faint':'#AB8263', '--hatch':'#E3D6CC',
-        '--field':'#592D62', '--on-field':'#FAF8F7', '--on-field-soft':'#CAAFCF', '--accent':'#8B4E97',
-        '--btn-face':'#30261F', '--btn-text':'#F5F0ED', '--btn-shadow':'#592D62', '--btn-shadow-field':'#F5F0ED',
-        '--dark':'#362B23', '--dark-rule':'#4E3F34', '--on-dark':'#D2CBC6', '--dark-accent':'#CE9B7E',
+        '--paper':'#F4F1EE', '--paper-deep':'#E9E0D8', '--label':'#FAF9F8', '--ink':'#30271F', '--ink-deep':'#211A14', '--ink-soft':'#745F4E', '--rule':'#DBD2C9', '--faint':'#AB8463', '--hatch':'#E0D7CF',
+        '--field':'#D97B2E', '--on-field':'#2A170E', '--on-field-soft':'#6E3D17', '--accent':'#9F581C',
+        '--btn-face':'#533B28', '--btn-text':'#F7EEDF', '--btn-shadow':'#D97B2E', '--btn-shadow-field':'#211A14',
+        '--dark':'#362C23', '--dark-rule':'#4E4034', '--on-dark':'#D2CBC6', '--dark-accent':'#DB8037',
         '--darkest':'#211A14', '--darkest-rule':'#3E332B', '--darkest-muted':'#A89D94'
       }},
+      verde: { nombre:'Verde botella y crema', vars:{
+        '--paper':'#EEF4F1', '--paper-deep':'#D8E9E1', '--label':'#F8FAF9', '--ink':'#1F3028', '--ink-deep':'#14211B', '--ink-soft':'#496E5D', '--rule':'#C9DBD3', '--faint':'#529877', '--hatch':'#CFE0D8',
+        '--field':'#1D724A', '--on-field':'#FAF9F7', '--on-field-soft':'#AFCFC0', '--accent':'#247B52',
+        '--btn-face':'#1F3028', '--btn-text':'#F5F1ED', '--btn-shadow':'#1D724A', '--btn-shadow-field':'#EEF4F1',
+        '--dark':'#23362D', '--dark-rule':'#344E42', '--on-dark':'#C6D2CC', '--dark-accent':'#7ECEA8',
+        '--darkest':'#14211B', '--darkest-rule':'#2B3E35', '--darkest-muted':'#94A89F'
+      }},
+      azul: { nombre:'Azul medianoche y cobre', vars:{
+        '--paper':'#EEF1F4', '--paper-deep':'#D8DFE9', '--label':'#F8F8FA', '--ink':'#1F2630', '--ink-deep':'#141A21', '--ink-soft':'#52637A', '--rule':'#C9D1DB', '--faint':'#6A87AF', '--hatch':'#CFD6E0',
+        '--field':'#1D4272', '--on-field':'#FAF9F7', '--on-field-soft':'#AFBDCF', '--accent':'#346AB2',
+        '--btn-face':'#1F2630', '--btn-text':'#F5F1ED', '--btn-shadow':'#1D4272', '--btn-shadow-field':'#EEF1F4',
+        '--dark':'#232B36', '--dark-rule':'#343F4E', '--on-dark':'#C6CBD2', '--dark-accent':'#CEA37E',
+        '--darkest':'#141A21', '--darkest-rule':'#2B333E', '--darkest-muted':'#949DA8'
+      }},
+      ciruela: { nombre:'Ciruela y oro viejo', vars:{
+        '--paper':'#F4EEF4', '--paper-deep':'#E9D8E9', '--label':'#FAF8FA', '--ink':'#301F30', '--ink-deep':'#211421', '--ink-soft':'#7D547D', '--rule':'#DBC9DB', '--faint':'#AF6AAF', '--hatch':'#E0CFE0',
+        '--field':'#682768', '--on-field':'#FAF9F7', '--on-field-soft':'#CFAFCF', '--accent':'#A145A1',
+        '--btn-face':'#301F30', '--btn-text':'#F5F1ED', '--btn-shadow':'#682768', '--btn-shadow-field':'#F4EEF4',
+        '--dark':'#362336', '--dark-rule':'#4E344E', '--on-dark':'#D2C6D2', '--dark-accent':'#CEB67E',
+        '--darkest':'#211421', '--darkest-rule':'#3E2B3E', '--darkest-muted':'#A894A8'
+      }},
+      pizarra: { nombre:'Pizarra y coral quemado', vars:{
+        '--paper':'#EEF2F4', '--paper-deep':'#D8E2E9', '--label':'#F8F9FA', '--ink':'#1F2930', '--ink-deep':'#141C21', '--ink-soft':'#4E6574', '--rule':'#C9D4DB', '--faint':'#638FAB', '--hatch':'#CFD9E0',
+        '--field':'#2E4C60', '--on-field':'#FAF8F7', '--on-field-soft':'#AFC2CF', '--accent':'#496F88',
+        '--btn-face':'#1F2930', '--btn-text':'#F5F0ED', '--btn-shadow':'#2E4C60', '--btn-shadow-field':'#EEF2F4',
+        '--dark':'#232F36', '--dark-rule':'#34444E', '--on-dark':'#C6CDD2', '--dark-accent':'#CE8C7E',
+        '--darkest':'#141C21', '--darkest-rule':'#2B363E', '--darkest-muted':'#94A0A8'
+      }},
+      granate: { nombre:'Granate y arena', vars:{
+        '--paper':'#F4EEEE', '--paper-deep':'#E9D8D9', '--label':'#FAF8F8', '--ink':'#301F20', '--ink-deep':'#211415', '--ink-soft':'#7D5457', '--rule':'#DBC9CB', '--faint':'#AF6A6F', '--hatch':'#E0CFD0',
+        '--field':'#721D24', '--on-field':'#FAF9F7', '--on-field-soft':'#CFAFB2', '--accent':'#B2343E',
+        '--btn-face':'#301F20', '--btn-text':'#F5F1ED', '--btn-shadow':'#721D24', '--btn-shadow-field':'#F4EEEE',
+        '--dark':'#362324', '--dark-rule':'#4E3436', '--on-dark':'#D2C6C7', '--dark-accent':'#D1858B',
+        '--darkest':'#211415', '--darkest-rule':'#3E2B2C', '--darkest-muted':'#A89496'
+      }},
+      oliva: { nombre:'Oliva y hueso', vars:{
+        '--paper':'#F3F4EE', '--paper-deep':'#E7E9D8', '--label':'#F9FAF8', '--ink':'#2E301F', '--ink-deep':'#202114', '--ink-soft':'#666B47', '--rule':'#D9DBC9', '--faint':'#89924F', '--hatch':'#DEE0CF',
+        '--field':'#67721D', '--on-field':'#FAF9F7', '--on-field-soft':'#CBCFAF', '--accent':'#687321',
+        '--btn-face':'#2E301F', '--btn-text':'#F5F3ED', '--btn-shadow':'#67721D', '--btn-shadow-field':'#F3F4EE',
+        '--dark':'#343623', '--dark-rule':'#4B4E34', '--on-dark':'#D0D2C6', '--dark-accent':'#C3CE7E',
+        '--darkest':'#202114', '--darkest-rule':'#3B3E2B', '--darkest-muted':'#A5A894'
+      }},
+      mostaza: { nombre:'Mostaza y antracita', vars:{
+        '--paper':'#F4F2EE', '--paper-deep':'#E9E4D8', '--label':'#FAF9F8', '--ink':'#302B1F', '--ink-deep':'#211E14', '--ink-soft':'#6E6349', '--rule':'#DBD6C9', '--faint':'#9F8A56', '--hatch':'#E0DBCF',
+        '--field':'#E0C585', '--on-field':'#211D14', '--on-field-soft':'#71613D', '--accent':'#826726',
+        '--btn-face':'#534628', '--btn-text':'#F5F2ED', '--btn-shadow':'#E0C585', '--btn-shadow-field':'#211E14',
+        '--dark':'#363123', '--dark-rule':'#4E4634', '--on-dark':'#D2CFC6', '--dark-accent':'#CEB67E',
+        '--darkest':'#211E14', '--darkest-rule':'#3E382B', '--darkest-muted':'#A8A294'
+      }},
+      vino: { nombre:'Vino y pergamino', vars:{
+        '--paper':'#F4EEF1', '--paper-deep':'#E9D8E1', '--label':'#FAF8F9', '--ink':'#301F28', '--ink-deep':'#21141B', '--ink-soft':'#7D546A', '--rule':'#DBC9D3', '--faint':'#AF6A8E', '--hatch':'#E0CFD8',
+        '--field':'#68274A', '--on-field':'#FAF9F7', '--on-field-soft':'#CFAFC0', '--accent':'#A14576',
+        '--btn-face':'#301F28', '--btn-text':'#F5F2ED', '--btn-shadow':'#68274A', '--btn-shadow-field':'#F4EEF1',
+        '--dark':'#36232D', '--dark-rule':'#4E3442', '--on-dark':'#D2C6CC', '--dark-accent':'#CF81AB',
+        '--darkest':'#21141B', '--darkest-rule':'#3E2B35', '--darkest-muted':'#A8949F'
+      }},
+      turquesa: { nombre:'Turquesa apagado y tierra', vars:{
+        '--paper':'#EEF3F4', '--paper-deep':'#D8E7E9', '--label':'#F8F9FA', '--ink':'#1F2E30', '--ink-deep':'#142021', '--ink-soft':'#496A6E', '--rule':'#C9D9DB', '--faint':'#54949C', '--hatch':'#CFDEE0',
+        '--field':'#2E5B60', '--on-field':'#FAF9F7', '--on-field-soft':'#AFCCCF', '--accent':'#42757B',
+        '--btn-face':'#1F2E30', '--btn-text':'#F5F1ED', '--btn-shadow':'#2E5B60', '--btn-shadow-field':'#EEF3F4',
+        '--dark':'#233436', '--dark-rule':'#344B4E', '--on-dark':'#C6D1D2', '--dark-accent':'#7EC6CE',
+        '--darkest':'#142021', '--darkest-rule':'#2B3C3E', '--darkest-muted':'#94A6A8'
+      }},
+      berenjena: { nombre:'Berenjena y melocotón', vars:{
+        '--paper':'#F3EEF4', '--paper-deep':'#E6D8E9', '--label':'#F9F8FA', '--ink':'#2D1F30', '--ink-deep':'#1F1421', '--ink-soft':'#77547D', '--rule':'#D8C9DB', '--faint':'#A36AAF', '--hatch':'#DDCFE0',
+        '--field':'#592D62', '--on-field':'#FAF8F7', '--on-field-soft':'#CAAFCF', '--accent':'#8B4E97',
+        '--btn-face':'#2D1F30', '--btn-text':'#F5F0ED', '--btn-shadow':'#592D62', '--btn-shadow-field':'#F3EEF4',
+        '--dark':'#332336', '--dark-rule':'#4A344E', '--on-dark':'#D0C6D2', '--dark-accent':'#CE9B7E',
+        '--darkest':'#1F1421', '--darkest-rule':'#3B2B3E', '--darkest-muted':'#A594A8'
+      }},
       musgo: { nombre:'Musgo y canela', vars:{
-        '--paper':'#F5F1ED', '--paper-deep':'#EBE2D5', '--label':'#FAF9F7', '--ink':'#30291F', '--ink-deep':'#211C14', '--ink-soft':'#74634E', '--rule':'#DED4C7', '--faint':'#A68559', '--hatch':'#E3D9CC',
+        '--paper':'#F0F4EE', '--paper-deep':'#DFE9D8', '--label':'#F8FAF8', '--ink':'#26301F', '--ink-deep':'#192114', '--ink-soft':'#566B47', '--rule':'#D1DBC9', '--faint':'#6F9852', '--hatch':'#D6E0CF',
         '--field':'#43622D', '--on-field':'#FAF9F7', '--on-field-soft':'#BDCFAF', '--accent':'#54763D',
-        '--btn-face':'#30291F', '--btn-text':'#F5F1ED', '--btn-shadow':'#43622D', '--btn-shadow-field':'#F5F1ED',
-        '--dark':'#362E23', '--dark-rule':'#4E4334', '--on-dark':'#D2CDC6', '--dark-accent':'#CEA37E',
-        '--darkest':'#211C14', '--darkest-rule':'#3E362B', '--darkest-muted':'#A89F94'
+        '--btn-face':'#26301F', '--btn-text':'#F5F1ED', '--btn-shadow':'#43622D', '--btn-shadow-field':'#F0F4EE',
+        '--dark':'#2B3623', '--dark-rule':'#3F4E34', '--on-dark':'#CBD2C6', '--dark-accent':'#CEA37E',
+        '--darkest':'#192114', '--darkest-rule':'#323E2B', '--darkest-muted':'#9CA894'
       }},
       anil: { nombre:'Añil y marfil', vars:{
-        '--paper':'#F5F2ED', '--paper-deep':'#EBE3D5', '--label':'#FAF9F7', '--ink':'#302A1F', '--ink-deep':'#211D14', '--ink-soft':'#71634B', '--rule':'#DED5C7', '--faint':'#A28757', '--hatch':'#E3DACC',
+        '--paper':'#EEEFF4', '--paper-deep':'#D8DBE9', '--label':'#F8F8FA', '--ink':'#1F2230', '--ink-deep':'#141721', '--ink-soft':'#565E81', '--rule':'#C9CDDB', '--faint':'#6A77AF', '--hatch':'#CFD2E0',
         '--field':'#1D2E72', '--on-field':'#FAF9F7', '--on-field-soft':'#AFB6CF', '--accent':'#344DB2',
-        '--btn-face':'#302A1F', '--btn-text':'#F5F2ED', '--btn-shadow':'#1D2E72', '--btn-shadow-field':'#F5F2ED',
-        '--dark':'#362F23', '--dark-rule':'#4E4434', '--on-dark':'#D2CEC6', '--dark-accent':'#8997D2',
-        '--darkest':'#211D14', '--darkest-rule':'#3E372B', '--darkest-muted':'#A8A194'
+        '--btn-face':'#1F2230', '--btn-text':'#F5F2ED', '--btn-shadow':'#1D2E72', '--btn-shadow-field':'#EEEFF4',
+        '--dark':'#232736', '--dark-rule':'#34394E', '--on-dark':'#C6C8D2', '--dark-accent':'#8997D2',
+        '--darkest':'#141721', '--darkest-rule':'#2B2F3E', '--darkest-muted':'#9498A8'
       }},
       bronce: { nombre:'Bronce y humo', vars:{
-        '--paper':'#F5F1ED', '--paper-deep':'#EBE2D5', '--label':'#FAF9F7', '--ink':'#30291F', '--ink-deep':'#211C14', '--ink-soft':'#74634E', '--rule':'#DED4C7', '--faint':'#A68559', '--hatch':'#E3D9CC',
+        '--paper':'#F4F1EE', '--paper-deep':'#E9E1D8', '--label':'#FAF9F8', '--ink':'#30281F', '--ink-deep':'#211B14', '--ink-soft':'#74624E', '--rule':'#DBD3C9', '--faint':'#A8855D', '--hatch':'#E0D8CF',
         '--field':'#E0B685', '--on-field':'#211C14', '--on-field-soft':'#71583D', '--accent':'#92622A',
-        '--btn-face':'#493F31', '--btn-text':'#F5F1ED', '--btn-shadow':'#E0B685', '--btn-shadow-field':'#211C14',
-        '--dark':'#362E23', '--dark-rule':'#4E4334', '--on-dark':'#D2CDC6', '--dark-accent':'#CEA87E',
-        '--darkest':'#211C14', '--darkest-rule':'#3E362B', '--darkest-muted':'#A89F94'
+        '--btn-face':'#533F28', '--btn-text':'#F5F1ED', '--btn-shadow':'#E0B685', '--btn-shadow-field':'#211B14',
+        '--dark':'#362D23', '--dark-rule':'#4E4234', '--on-dark':'#D2CCC6', '--dark-accent':'#CEA87E',
+        '--darkest':'#211B14', '--darkest-rule':'#3E352B', '--darkest-muted':'#A89F94'
       }},
       avellana: { nombre:'Avellana y burdeos', vars:{
-        '--paper':'#F5F1ED', '--paper-deep':'#EBE0D5', '--label':'#FAF9F7', '--ink':'#30271F', '--ink-deep':'#211A14', '--ink-soft':'#74604E', '--rule':'#DED2C7', '--faint':'#A98260', '--hatch':'#E3D7CC',
+        '--paper':'#F4EEEF', '--paper-deep':'#E9D8DB', '--label':'#FAF8F8', '--ink':'#301F22', '--ink-deep':'#211416', '--ink-soft':'#7D545B', '--rule':'#DBC9CC', '--faint':'#AF6A75', '--hatch':'#E0CFD2',
         '--field':'#E0B285', '--on-field':'#211A14', '--on-field-soft':'#71573D', '--accent':'#B23449',
-        '--btn-face':'#493C31', '--btn-text':'#F5F1ED', '--btn-shadow':'#E0B285', '--btn-shadow-field':'#211A14',
-        '--dark':'#362C23', '--dark-rule':'#4E4034', '--on-dark':'#D2CCC6', '--dark-accent':'#CF818E',
-        '--darkest':'#211A14', '--darkest-rule':'#3E342B', '--darkest-muted':'#A89D94'
+        '--btn-face':'#53282F', '--btn-text':'#F5F1ED', '--btn-shadow':'#E0B285', '--btn-shadow-field':'#211416',
+        '--dark':'#362326', '--dark-rule':'#4E3438', '--on-dark':'#D2C6C8', '--dark-accent':'#CF818E',
+        '--darkest':'#211416', '--darkest-rule':'#3E2B2E', '--darkest-muted':'#A89498'
       }},
       lavanda: { nombre:'Lavanda y grafito', vars:{
-        '--paper':'#EEEDF5', '--paper-deep':'#D9D5EB', '--label':'#F8F7FA', '--ink':'#221F30', '--ink-deep':'#161421', '--ink-soft':'#5D5681', '--rule':'#CBC7DE', '--faint':'#756AAF', '--hatch':'#D0CCE3',
+        '--paper':'#F0EEF4', '--paper-deep':'#DDD8E9', '--label':'#F8F8FA', '--ink':'#241F30', '--ink-deep':'#181421', '--ink-soft':'#635681', '--rule':'#CFC9DB', '--faint':'#7F6AAF', '--hatch':'#D4CFE0',
         '--field':'#A085E0', '--on-field':'#161421', '--on-field-soft':'#4A3B6D', '--accent':'#5A34B2',
-        '--btn-face':'#353149', '--btn-text':'#EEEDF5', '--btn-shadow':'#A085E0', '--btn-shadow-field':'#161421',
-        '--dark':'#262336', '--dark-rule':'#38344E', '--on-dark':'#C8C6D2', '--dark-accent':'#9981CF',
-        '--darkest':'#161421', '--darkest-rule':'#2E2B3E', '--darkest-muted':'#9894A8'
+        '--btn-face':'#352853', '--btn-text':'#EEEDF5', '--btn-shadow':'#A085E0', '--btn-shadow-field':'#181421',
+        '--dark':'#292336', '--dark-rule':'#3C344E', '--on-dark':'#CAC6D2', '--dark-accent':'#9981CF',
+        '--darkest':'#181421', '--darkest-rule':'#312B3E', '--darkest-muted':'#9A94A8'
       }}
     };
 

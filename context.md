@@ -342,6 +342,14 @@ En vez de inventar los 24 valores de cada paleta a mano (24 × 15 = 360 códigos
 
 Primera pasada: algunas salían demasiado saturadas/vivas para el nombre que les tocaba (ej. "Turquesa apagado" salía como un cian muy vivo, nada apagado; "Berenjena" salía más morado-uva que berenjena) o demasiado parecidas entre sí (Granate y Vino casi idénticos). Segunda pasada ajustando matiz/saturación a mano hasta que cada una se correspondía con su nombre y se distinguía bien de las demás — confirmado con una lámina de muestras renderizada aparte antes de tocar el código real.
 
+### v32 — El modo muestra ahora también tiñe el texto, no solo los fondos
+
+El cliente probó varias de las 20 paletas y notó algo real: los titulares, el texto secundario (subtítulos tipo "Cada kit se diseña para cada ocasión"), el pie de página y los botones se quedaban prácticamente con el mismo marrón apagado en **todas** las paletas, mientras que solo los fondos (campo del hero, sección oscura) cambiaban de color con fuerza. Tenía razón: `--ink`, `--ink-soft`, `--darkest-muted`, `--rule`, `--faint` y compañía se diseñaron desde el principio (en las 5 paletas originales) como una base "papel y tinta" compartida y casi fija entre paletas — funcionaba bien con solo 5 opciones muy parecidas en tono, pero con 20 (v31) se notaba que media web no cambiaba al cambiar de paleta.
+
+Arreglado para las 20 paletas (las 5 originales incluidas, no solo las 15 nuevas): el matiz de `--ink`/`--ink-deep`/`--ink-soft`/`--rule`/`--faint`/`--hatch`/`--paper`/`--paper-deep`/`--label`/`--dark`/`--dark-rule`/`--on-dark`/`--darkest`/`--darkest-rule`/`--darkest-muted` ahora se deriva del matiz del propio `--accent` de cada paleta (antes era un matiz cálido genérico, casi igual en todas). `--btn-face` y `--btn-shadow-field` pasan a recalcularse igual (antes quedaban con el tono viejo mientras `--ink` sí se iba a actualizar aparte, lo que los habría desincronizado). Los colores "de personalidad" que el cliente ya había visto y aprobado (`--field`, `--on-field`, `--accent`, `--dark-accent`, `--btn-text`, `--btn-shadow`) se mantienen intactos, tal cual estaban.
+
+Mismo método que en v29/v31: todo recalculado y verificado por script (no a mano) contra el mínimo de contraste WCAG cada vez que cambiaba el papel/fondo de referencia — las 20 paletas siguen aprobando los mismos 10 pares de contraste que antes.
+
 ## 4. Entregables (artifacts publicados)
 
 - **Landing B2B (versión actual, en producción):**
