@@ -2,7 +2,7 @@
 
 > **Para qué sirve este archivo.** Es la memoria del proyecto entre sesiones: qué se decidió, por qué, qué se descartó y qué queda pendiente. Al empezar una sesión nueva, léelo entero antes de tocar nada. Al terminar, actualízalo con lo que haya cambiado.
 
-Última actualización: 2 de diciembre de 2026
+Última actualización: 28 de diciembre de 2026
 Objetivo del proyecto: lavado de cara de ohmykit.com, pasando de un modelo mixto B2B/B2C con venta directa en web a un negocio **exclusivamente B2B**, sin checkout ni compra directa. El foco del negocio no es merchandising genérico de empresa, sino **packs/kits personalizados para eventos concretos y campañas de marketing concretas** (y, puntualmente, welcome packs).
 
 ## 1. Diagnóstico de la web actual (ohmykit.com)
@@ -349,6 +349,20 @@ El cliente probó varias de las 20 paletas y notó algo real: los titulares, el 
 Arreglado para las 20 paletas (las 5 originales incluidas, no solo las 15 nuevas): el matiz de `--ink`/`--ink-deep`/`--ink-soft`/`--rule`/`--faint`/`--hatch`/`--paper`/`--paper-deep`/`--label`/`--dark`/`--dark-rule`/`--on-dark`/`--darkest`/`--darkest-rule`/`--darkest-muted` ahora se deriva del matiz del propio `--accent` de cada paleta (antes era un matiz cálido genérico, casi igual en todas). `--btn-face` y `--btn-shadow-field` pasan a recalcularse igual (antes quedaban con el tono viejo mientras `--ink` sí se iba a actualizar aparte, lo que los habría desincronizado). Los colores "de personalidad" que el cliente ya había visto y aprobado (`--field`, `--on-field`, `--accent`, `--dark-accent`, `--btn-text`, `--btn-shadow`) se mantienen intactos, tal cual estaban.
 
 Mismo método que en v29/v31: todo recalculado y verificado por script (no a mano) contra el mínimo de contraste WCAG cada vez que cambiaba el papel/fondo de referencia — las 20 paletas siguen aprobando los mismos 10 pares de contraste que antes.
+
+### v33 — Cambios de SEO de una agencia externa (`cambios-web-ohmykit.md`)
+
+El cliente encargó una auditoría de SEO a una agencia externa, que entregó un documento (`cambios-web-ohmykit.md`, guardado en el repo como referencia) con cambios de copy, estructura y técnicos muy detallados y con reglas explícitas propias (no inventar datos, no publicar precios ni mínimos de importe, usar los textos literalmente). Aplicado prácticamente todo tal cual:
+
+- **`<head>` de la portada**: `title`/`og:title`/`twitter:title` → "Kits y regalos de empresa personalizados | Oh My Kit"; misma `description`/`og:description`/`twitter:description` en los tres sitios (antes la de Twitter era distinta). Añadido un bloque `application/ld+json` (`Organization`) con nombre, URL, logo, email, fundadora y el Instagram real.
+- **Portada**: subtítulo del hero reescrito (sustituye el "Cada kit se diseña para cada ocasión" de la v30 — lo pidió explícitamente este documento, lo normal al iterar); entradilla de "Kits con fecha en el calendario" reescrita; tabla de ocasiones de 4 a 6 filas (nuevas: "Aniversarios de empresa" y "Navidad y regalos para empleados"; renombrada "Ferias y congresos" → "Ferias, congresos y convenciones"); subtítulo de "Lo bueno de un kit..." reescrito (bastante más largo — comprobado que sigue leyéndose bien dentro del `max-width:19em` de `.build-head`, sin tocar el CSS); pasos 1, 3 y 4 de "Así se hace un kit" reescritos (el 2 no cambiaba); nueva sección **Preguntas frecuentes** (`id="preguntas"`, 9 preguntas) con `<details>/<summary>` nativos — sin JS, el contenido vive en el HTML desde el principio aunque esté plegado — y enlace nuevo en el nav; intro de "Cuéntanos qué tienes entre manos" reescrita; nuevo campo de formulario "Presupuesto aproximado (opcional)" (`name="presupuesto"`, sin `required`, sin validación); nueva línea en el pie de página en las 4 páginas.
+- **Quiénes somos**: entradilla y "Nuestra historia" reescritas (ahora sí menciona los clientes reales — Burger King, CBRE, Zoetis, Microsoft, Telefónica — ya en el carrusel/logos); **se elimina el bloque "Nuestra visión"** completo (lo pedía el documento explícitamente); "Quién hay detrás" se acorta bastante, perdiendo parte del tono "corporativo-ampuloso" que se pidió a propósito en v26 — aplicado tal cual porque el propio documento prohíbe resumir/reescribir sus textos, pero queda anotado por si el cliente lo quiere recuperar.
+- **Técnico**: enlaces internos, `canonical` y `og:url` pasan a rutas sin `.html` (`/quienes-somos`, `/aviso-legal`, `/privacidad`) en las 4 páginas — los archivos en disco siguen llamándose igual, Cloudflare Pages sirve `archivo.html` también en `/archivo` por defecto; actualizado `sitemap.xml`. Enlace de Instagram real (`https://www.instagram.com/ohmykit/`) sustituyendo el `#` placeholder en las 4 páginas, con `target="_blank" rel="noopener"` añadido (no lo pedía el documento, pero es la convención estándar para un enlace externo de este tipo). `privacidad.html` suma "presupuesto aproximado" a la lista de datos tratados. Creado `_redirects` (convención de Cloudflare Pages) con las 3 redirecciones 301 que pedía el documento, para las URLs viejas de la web WooCommerce.
+- **No se ha tocado**: textos legales (NIF/domicilio siguen en placeholder, aviso de borrador intacto, tal y como pedía el documento), diseño, colores, tipografías, animaciones, fotos, logos, ni el lema del hero.
+
+**Puntos para confirmar con el cliente** (no bloquean el resto, pero no se han podido verificar de forma independiente):
+- El enlace de Instagram (`instagram.com/ohmykit`) lo da el documento de la agencia como un hecho — no hay forma de comprobar desde aquí que sea la cuenta real de Bea antes de publicar.
+- "Quién hay detrás" quedó bastante más corto y con menos del tono "corporativo" deliberado de v26 — es el texto literal que pedía el documento, pero es un cambio de tono real frente a una instrucción anterior explícita del cliente.
 
 ## 4. Entregables (artifacts publicados)
 
