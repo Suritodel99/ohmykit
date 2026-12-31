@@ -398,6 +398,14 @@ Segunda remesa de la misma agencia, con las mismas reglas explícitas que la pri
 
 **Bug 2 — las tipografías "no eran las mismas que antes".** Causa probable: Hanken Grotesk es una fuente variable, y Google Fonts la sirve con 4 bloques `@font-face` distintos (uno por peso: 400/500/600/700) que apuntan los 4 al mismo archivo — un truco que Chrome interpreta bien pero que Safari (lo más probable en un Mac) no soporta igual de fiable, así que probablemente estaba renderizando todo el texto con el mismo peso por defecto en vez de distinguir negrita de texto normal. Solución más robusta y más simple: un único `@font-face` con un **rango** de peso (`font-weight:400 700`) en vez de 4 bloques — es la forma correcta de declarar una fuente variable, y funciona igual en Chrome (comprobado) y de forma más fiable en Safari. Aplicado en las 7 páginas que autoalojan Hanken Grotesk.
 
+### v36 — La tipografía seguía mal: era la política de seguridad (CSP), no el @font-face
+
+El arreglo de v35 (un solo `@font-face` con rango de peso) no bastaba — el cliente seguía viendo la tipografía distinta tras desplegar. Causa real: el archivo `_headers` (de la auditoría de seguridad, v29, **de antes de autoalojar las tipografías** en la ronda 2) lleva una `Content-Security-Policy` con `font-src https://fonts.gstatic.com` — es decir, solo permitía cargar fuentes desde el CDN de Google. Al pasar las tipografías a `/fonts/*.woff2` (mismo origen) sin actualizar esa directiva, el navegador las bloquea en silencio en la web real — **nunca se vio en las pruebas en local porque `_headers` solo lo aplica Cloudflare al servir la web de verdad; abrir el archivo HTML directamente (`file://`, que es como se probó todo hasta ahora) no pasa por ahí.** Confirmado de forma determinante simulando esa misma CSP con una etiqueta `<meta http-equiv="Content-Security-Policy">`: con la directiva vieja, las tres tipografías autoalojadas fallan (`status=error`); con `font-src 'self'`, cargan bien.
+
+Arreglado: `font-src 'self'` (ya no hace falta `fonts.gstatic.com`, no se usa) y quitado `https://fonts.googleapis.com` de `style-src` (tampoco se usa ya, no queda ninguna hoja de estilos de Google Fonts en ninguna página).
+
+**Lección para no repetir el error:** cualquier cambio futuro en qué dominios carga la web (tipografías, scripts, imágenes externas...) tiene que revisar también `_headers` — probar solo con `file://` en local no detecta un bloqueo de CSP, porque esa cabecera solo la aplica el servidor real.
+
 ## 4. Entregables (artifacts publicados)
 
 - **Landing B2B (versión actual, en producción):**
