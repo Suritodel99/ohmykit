@@ -20,8 +20,12 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
+  @font-face{ font-family:'Gloock'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/gloock-400.woff2') format('woff2'); }
+  @font-face{ font-family:'Hanken Grotesk'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/hanken-grotesk-variable.woff2') format('woff2'); }
+  @font-face{ font-family:'Hanken Grotesk'; font-style:normal; font-weight:500; font-display:swap; src:url('fonts/hanken-grotesk-variable.woff2') format('woff2'); }
+  @font-face{ font-family:'Hanken Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url('fonts/hanken-grotesk-variable.woff2') format('woff2'); }
+  @font-face{ font-family:'Hanken Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url('fonts/hanken-grotesk-variable.woff2') format('woff2'); }
   :root{
     --paper:#F7EFEA; --paper-deep:#EFDFD8; --ink:#3E2A2B; --ink-soft:#7A5F60; --rule:#E0CBC4;
     --field:#DDA7A2; --on-field:#2B1B1C; --on-field-soft:#6E4747;
@@ -39,7 +43,7 @@
   header{ position:sticky; top:0; z-index:20; background:var(--paper); border-bottom:1px solid var(--rule); }
   .wrap-wide{ max-width:1160px; margin-inline:auto; padding-inline:clamp(20px,5vw,32px); }
   .bar{ display:flex; align-items:center; gap:clamp(16px,4vw,48px); padding-block:14px; }
-  .logo{ position:relative; display:inline-block; font-family:var(--serif); font-size:23px; text-decoration:none; color:var(--ink); margin-right:auto; }
+  .logo{ position:relative; display:inline-block; flex:none; font-family:var(--serif); font-size:23px; text-decoration:none; color:var(--ink); white-space:nowrap; margin-right:auto; }
   .logo span{ display:inline-block; transition:opacity .25s ease; }
   .logo .logo-short{ position:absolute; left:0; top:0; opacity:0; white-space:nowrap; }
   header.scrolled .logo .logo-full{ opacity:0; }
@@ -49,7 +53,37 @@
   .nav a:hover{ color:var(--accent); }
   .nav a[aria-current="page"]{ color:var(--accent); font-weight:600; }
   .btn.small > span{ padding:10px 18px; font-size:14px; }
-  @media (max-width:640px){ .nav{ display:none; } }
+
+  /* --- Menú en móvil/tableta: botón de hamburguesa + panel desplegable --- */
+  .nav-toggle{ display:none; flex:none; border:0; background:none; cursor:pointer; padding:0; width:34px; height:34px; position:relative; }
+  .nav-toggle-ico, .nav-toggle-ico::before, .nav-toggle-ico::after{ position:absolute; left:6px; right:6px; height:1.5px; background:var(--ink); transition:transform .2s ease, opacity .2s ease; }
+  .nav-toggle-ico{ top:50%; margin-top:-.75px; }
+  .nav-toggle-ico::before{ content:''; top:-7px; }
+  .nav-toggle-ico::after{ content:''; top:7px; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-ico{ opacity:0; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-ico::before{ transform:translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-ico::after{ transform:translateY(-7px) rotate(-45deg); }
+  @media (prefers-reduced-motion: reduce){ .nav-toggle-ico, .nav-toggle-ico::before, .nav-toggle-ico::after{ transition:none; } }
+
+  .mobile-menu{ position:absolute; top:100%; left:0; right:0; background:var(--paper); border-bottom:1px solid var(--rule);
+    box-shadow:0 16px 28px -16px rgba(0,0,0,.25); display:flex; flex-direction:column; padding:4px clamp(20px,5vw,32px) 10px; }
+  .mobile-menu a{ display:block; padding:15px 0; font-size:16px; font-weight:500; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--rule); }
+  .mobile-menu a:last-child{ border-bottom:0; }
+  .mobile-menu a:hover, .mobile-menu a:focus-visible, .mobile-menu a[aria-current="page"]{ color:var(--accent); }
+
+  @media (max-width:900px){
+    .nav{ display:none; }
+    .nav-toggle{ display:block; }
+  }
+  @media (min-width:901px){
+    .mobile-menu{ display:none !important; }
+  }
+  @media (max-width:380px){
+    .bar{ gap:10px; }
+    .btn.small > span{ padding:9px 13px; font-size:13px; }
+    .logo .logo-full{ display:none; }
+    .logo .logo-short{ position:static; opacity:1; }
+  }
 
   main{ padding-block:clamp(48px,8vw,80px) 0; }
   h1{ font-family:var(--serif); font-size:clamp(38px,6vw,58px); line-height:1.04; margin:0 0 .4em; max-width:11em; }
@@ -74,7 +108,7 @@
 
   .btn{ --shadow:var(--btn-shadow); position:relative; display:inline-block; text-decoration:none; isolation:isolate; cursor:pointer; border:0; padding:0; background:none; font:inherit; }
   .btn::before{ content:""; position:absolute; inset:0; transform:translate(5px,5px); background:var(--shadow); clip-path:var(--cut); z-index:-1; }
-  .btn > span{ display:block; padding:15px 28px; background:var(--btn-face); color:var(--btn-text); clip-path:var(--cut); font-family:var(--sans); font-weight:600; font-size:15.5px; letter-spacing:.01em; line-height:1.2; transition:transform .12s ease; }
+  .btn > span{ display:block; padding:15px 28px; background:var(--btn-face); color:var(--btn-text); clip-path:var(--cut); font-family:var(--sans); font-weight:600; font-size:15.5px; letter-spacing:.01em; line-height:1.2; white-space:nowrap; transition:transform .12s ease; }
   .btn:hover > span{ transform:translate(2px,2px); }
   .btn:active > span{ transform:translate(5px,5px); }
   @media (prefers-reduced-motion: reduce){ .btn > span{ transition:none; } }
@@ -98,7 +132,16 @@
       <a href="/#proceso">Cómo trabajamos</a>
       <a href="/#preguntas">Preguntas frecuentes</a>
     </nav>
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="nav-toggle-ico" aria-hidden="true"></span>
+    </button>
     <a class="btn small" href="/#contacto"><span>Pedir propuesta</span></a>
+  </div>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <a href="/quienes-somos" aria-current="page">Quiénes somos</a>
+    <a href="/#kits">Kits</a>
+    <a href="/#proceso">Cómo trabajamos</a>
+    <a href="/#preguntas">Preguntas frecuentes</a>
   </div>
 </header>
 
@@ -109,7 +152,7 @@
 
     <section class="block">
       <h2>Nuestra historia</h2>
-      <p>Beatriz Sánchez Paniagua fundó Oh My Kit con una idea sencilla: un regalo de empresa puede decir mucho más que un logo en un bolígrafo. Desde entonces hemos preparado kits para compañías como Burger King, CBRE, Zoetis, Microsoft o Telefónica.</p>
+      <p>Beatriz Sánchez Paniagua fundó Oh My Kit con una idea sencilla: un regalo de empresa puede decir mucho más que un logo en un bolígrafo. Desde entonces hemos preparado kits para compañías como <a href="/casos/burger-king">Burger King</a>, CBRE, Zoetis, Microsoft o Telefónica.</p>
       <p>Trabajamos con startups y con grandes multinacionales. Nos llaman para lanzar un producto, acudir a una feria, celebrar un aniversario, dar la bienvenida a alguien o agradecer el trabajo del equipo.</p>
     </section>
 
@@ -150,7 +193,7 @@
 <footer>
   <p class="foot-tagline">Kits y regalos de empresa personalizados, montados a mano. Envíos a toda España.</p>
   <div class="foot-bottom">
-    <span>© 2026 Oh My Kit!</span>
+    <span>© 2027 Oh My Kit!</span>
     <ul>
       <li><a href="/quienes-somos">Quiénes somos</a></li>
       <li><a href="/aviso-legal">Aviso legal</a></li>
@@ -176,6 +219,27 @@
     }
     window.addEventListener('scroll', alScroll, { passive:true });
     alScroll();
+  })();
+
+  // --- Menú en móvil/tableta: botón de hamburguesa -----------------------
+  (function(){
+    var toggle = document.getElementById('nav-toggle'),
+        menu = document.getElementById('mobile-menu');
+    if(!toggle || !menu) return;
+
+    function abre(){ menu.hidden = false; toggle.setAttribute('aria-expanded', 'true'); }
+    function cierra(){ menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); }
+
+    toggle.addEventListener('click', function(){ menu.hidden ? abre() : cierra(); });
+    Array.prototype.forEach.call(menu.querySelectorAll('a'), function(a){
+      a.addEventListener('click', cierra);
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !menu.hidden){ cierra(); toggle.focus(); }
+    });
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 900 && !menu.hidden) cierra();
+    });
   })();
 </script>
 </body>

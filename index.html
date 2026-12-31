@@ -41,8 +41,16 @@
   "sameAs": ["https://www.instagram.com/ohmykit/"]
 }
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
+  /* --- Tipografías autoalojadas (sin conexión a Google Fonts) ----------- */
+  @font-face{ font-family:'Gloock'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/gloock-400.woff2') format('woff2'); }
+  @font-face{ font-family:'Hanken Grotesk'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/hanken-grotesk-variable.woff2') format('woff2'); }
+  @font-face{ font-family:'Hanken Grotesk'; font-style:normal; font-weight:500; font-display:swap; src:url('fonts/hanken-grotesk-variable.woff2') format('woff2'); }
+  @font-face{ font-family:'Hanken Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url('fonts/hanken-grotesk-variable.woff2') format('woff2'); }
+  @font-face{ font-family:'Hanken Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url('fonts/hanken-grotesk-variable.woff2') format('woff2'); }
+  @font-face{ font-family:'DM Mono'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/dm-mono-400.woff2') format('woff2'); }
+  @font-face{ font-family:'DM Mono'; font-style:normal; font-weight:500; font-display:swap; src:url('fonts/dm-mono-500.woff2') format('woff2'); }
+
   /* ------------------------------------------------------------------
      PALETA ACTIVA: Rosa empolvado
      Para cambiar de paleta, sustituye los 24 valores de color de :root
@@ -136,7 +144,7 @@
 
   .btn{ --shadow:var(--btn-shadow); position:relative; display:inline-block; text-decoration:none; isolation:isolate; cursor:pointer; border:0; padding:0; background:none; font:inherit; }
   .btn::before{ content:""; position:absolute; inset:0; transform:translate(5px,5px); background:var(--shadow); clip-path:var(--cut); z-index:-1; }
-  .btn > span{ display:block; padding:15px 28px; background:var(--btn-face); color:var(--btn-text); clip-path:var(--cut); font-family:var(--sans); font-weight:600; font-size:15.5px; letter-spacing:.01em; line-height:1.2; transition:transform .12s ease; }
+  .btn > span{ display:block; padding:15px 28px; background:var(--btn-face); color:var(--btn-text); clip-path:var(--cut); font-family:var(--sans); font-weight:600; font-size:15.5px; letter-spacing:.01em; line-height:1.2; white-space:nowrap; transition:transform .12s ease; }
   .btn:hover > span{ transform:translate(2px,2px); }
   .btn:active > span{ transform:translate(5px,5px); }
   .btn.small > span{ padding:10px 18px; font-size:14px; }
@@ -147,7 +155,7 @@
 
   header{ position:sticky; top:0; z-index:20; background:var(--paper); border-bottom:1px solid var(--rule); }
   .bar{ display:flex; align-items:center; gap:clamp(16px,4vw,48px); padding-block:14px; }
-  .logo{ position:relative; display:inline-block; font-family:var(--serif); font-size:23px; text-decoration:none; margin-right:auto; }
+  .logo{ position:relative; display:inline-block; flex:none; font-family:var(--serif); font-size:23px; text-decoration:none; white-space:nowrap; margin-right:auto; }
   .logo span{ display:inline-block; transition:opacity .25s ease; }
   .logo .logo-short{ position:absolute; left:0; top:0; opacity:0; white-space:nowrap; }
   header.scrolled .logo .logo-full{ opacity:0; }
@@ -155,6 +163,44 @@
   .nav{ display:flex; gap:clamp(18px,3vw,32px); font-size:15px; font-weight:500; }
   .nav a{ text-decoration:none; }
   .nav a:hover{ color:var(--accent); }
+
+  /* --- Menú en móvil/tableta: botón de hamburguesa + panel desplegable ---
+     Por debajo de 900px los enlaces de .nav se ocultan y aparece este botón;
+     el panel vive en el HTML desde el principio (solo se le pone `hidden`),
+     nunca se inyecta por JS. */
+  .nav-toggle{ display:none; flex:none; border:0; background:none; cursor:pointer; padding:0; width:34px; height:34px; position:relative; }
+  .nav-toggle-ico, .nav-toggle-ico::before, .nav-toggle-ico::after{ position:absolute; left:6px; right:6px; height:1.5px; background:var(--ink); transition:transform .2s ease, opacity .2s ease; }
+  .nav-toggle-ico{ top:50%; margin-top:-.75px; }
+  .nav-toggle-ico::before{ content:''; top:-7px; }
+  .nav-toggle-ico::after{ content:''; top:7px; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-ico{ opacity:0; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-ico::before{ transform:translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-ico::after{ transform:translateY(-7px) rotate(-45deg); }
+  @media (prefers-reduced-motion: reduce){ .nav-toggle-ico, .nav-toggle-ico::before, .nav-toggle-ico::after{ transition:none; } }
+
+  .mobile-menu{ position:absolute; top:100%; left:0; right:0; background:var(--paper); border-bottom:1px solid var(--rule);
+    box-shadow:0 16px 28px -16px rgba(0,0,0,.25); display:flex; flex-direction:column; padding:4px clamp(20px,5vw,32px) 10px; }
+  .mobile-menu a{ display:block; padding:15px 0; font-size:16px; font-weight:500; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--rule); }
+  .mobile-menu a:last-child{ border-bottom:0; }
+  .mobile-menu a:hover, .mobile-menu a:focus-visible{ color:var(--accent); }
+
+  @media (max-width:900px){
+    .nav{ display:none; }
+    .nav-toggle{ display:block; }
+  }
+  @media (min-width:901px){
+    .mobile-menu{ display:none !important; }
+  }
+  @media (max-width:380px){
+    .bar{ gap:10px; }
+    .btn.small > span{ padding:9px 13px; font-size:13px; }
+    /* A este ancho no caben "Oh My Kit!" + el botón de menú + "Pedir
+       propuesta" sin partirse: se fuerza la forma corta del logo (la misma
+       que ya aparece al hacer scroll), en vez de encogerla hasta que rompa
+       línea. */
+    .logo .logo-full{ display:none; }
+    .logo .logo-short{ position:static; opacity:1; }
+  }
 
   .hero{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); border-bottom:1px solid var(--rule); }
   .hero-text{ display:flex; flex-direction:column; justify-content:center; gap:28px; padding-block:clamp(56px,8vw,112px); padding-left:max(clamp(20px,5vw,32px), calc((100vw - 1160px) / 2 + 32px)); padding-right:clamp(24px,4vw,64px); }
@@ -345,7 +391,7 @@
   .field input::placeholder, .field textarea::placeholder{ color:var(--on-field-soft); opacity:1; }
   .field input:focus, .field textarea:focus{ outline:none; border-bottom-width:3px; padding-bottom:8.5px; }
   .form-end{ grid-column:1 / -1; margin-top:6px; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
-  .form-note{ font-size:13.5px; color:var(--on-field-soft); }
+  .form-note{ font-size:13.5px; color:#623B3B; }
   .form-note a{ text-decoration:underline; text-underline-offset:3px; color:inherit; }
   .form-note a:hover{ color:var(--on-field); }
   .field-error{ margin:6px 0 0; font-size:13px; font-weight:600; color:var(--accent); }
@@ -388,38 +434,7 @@
     .process-head{ position:static; }
     .story blockquote, .story cite{ margin-left:0; }
   }
-  /* --- Modo muestra: botón oculto para probar paletas de color ----------
-     Pensado para uso interno (nosotros/Bea), no para el visitante: por eso
-     el punto de activación es casi invisible por defecto y solo se insinúa
-     al pasar el ratón. No toca tipografías, solo los 24 colores de :root,
-     y nunca cambia qué paleta se sirve por defecto (eso sigue siendo Rosa
-     empolvado, fijado en el :root de arriba) — es solo una vista previa en
-     el propio navegador, se pierde al recargar la página. */
-  .paleta-dot{ position:fixed; right:14px; bottom:14px; z-index:50; width:14px; height:14px; padding:0;
-    border:0; border-radius:50%; background:var(--ink); opacity:.08; cursor:pointer; transition:opacity .2s; }
-  .paleta-dot:hover, .paleta-dot:focus-visible{ opacity:.6; }
-  .paleta-panel{ position:fixed; right:14px; bottom:36px; z-index:50; width:248px; max-width:calc(100vw - 28px);
-    background:var(--label); color:var(--ink); border:1.5px solid var(--ink); border-radius:4px;
-    box-shadow:0 12px 28px -10px rgba(0,0,0,.35); font-family:var(--mono); font-size:12.5px; }
-  .paleta-panel-head{ display:flex; align-items:center; justify-content:space-between; gap:10px;
-    padding:10px 12px; border-bottom:1px solid var(--rule); font-weight:500; letter-spacing:.02em; }
-  .paleta-panel-head button{ border:0; background:none; cursor:pointer; color:var(--ink-soft); font:inherit; font-size:14px; line-height:1; padding:2px; }
-  .paleta-panel-head button:hover{ color:var(--accent); }
-  .paleta-lista{ list-style:none; margin:0; padding:8px; display:flex; flex-direction:column; gap:4px; max-height:min(340px,50vh); overflow-y:auto; }
-  .paleta-lista li{ display:block; }
-  .paleta-opcion{ width:100%; display:flex; align-items:center; gap:9px; border:1px solid transparent; background:none;
-    cursor:pointer; padding:7px 8px; border-radius:3px; font:inherit; color:var(--ink); text-align:left; }
-  .paleta-opcion:hover{ background:var(--paper-deep); }
-  .paleta-opcion[aria-pressed="true"]{ border-color:var(--ink); font-weight:600; }
-  .paleta-swatches{ display:flex; flex:none; }
-  .paleta-swatches i{ display:block; width:13px; height:13px; margin-left:-4px; border-radius:50%; box-shadow:0 0 0 1.5px var(--label); }
-  .paleta-swatches i:first-child{ margin-left:0; }
-  .paleta-reset{ display:block; width:calc(100% - 16px); margin:4px 8px 10px; padding:8px; border:1px solid var(--rule);
-    background:none; border-radius:3px; cursor:pointer; font:inherit; color:var(--ink-soft); }
-  .paleta-reset:hover{ color:var(--accent); border-color:var(--accent); }
-
   @media (max-width: 640px){
-    .nav{ display:none; }
     .steps li{ grid-template-columns:64px minmax(0,1fr); gap:6px 18px; }
     .steps .ico{ width:56px; height:56px; }
     .steps .n{ font-size:23px; }
@@ -439,7 +454,16 @@
       <a href="#proceso">Cómo trabajamos</a>
       <a href="#preguntas">Preguntas frecuentes</a>
     </nav>
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="nav-toggle-ico" aria-hidden="true"></span>
+    </button>
     <a class="btn small" href="#contacto"><span>Pedir propuesta</span></a>
+  </div>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <a href="/quienes-somos">Quiénes somos</a>
+    <a href="#kits">Kits</a>
+    <a href="#proceso">Cómo trabajamos</a>
+    <a href="#preguntas">Preguntas frecuentes</a>
   </div>
 </header>
 
@@ -459,23 +483,23 @@
         <div class="frame">
           <div class="track">
           <figure class="slide">
-            <img src="fotos/omk/omk-kit-vertical.jpg" alt="Welcome pack de Oh My Kit: botella, libreta, tarjetero, pegatinas y mochila">
+            <img src="fotos/omk/omk-kit-vertical.webp" alt="Welcome pack de Oh My Kit: botella, libreta, tarjetero, pegatinas y mochila" width="1120" height="1400" fetchpriority="high">
             <figcaption><em>OMK · 2026</em></figcaption>
           </figure>
           <figure class="slide">
-            <img src="fotos/zoetis/zoetis-caja-abierta.jpg" alt="Kit «Vamos, Go!» de Zoetis: libreta, neceser, copa y botella de cava sobre virutas de papel">
+            <img src="fotos/zoetis/zoetis-caja-abierta.webp" alt="Kit «Vamos, Go!» de Zoetis: libreta, neceser, copa y botella de cava sobre virutas de papel" width="1120" height="1400" loading="lazy">
             <figcaption><em>Zoetis · 2023</em></figcaption>
           </figure>
           <figure class="slide">
-            <img src="fotos/burger-king/bk-caja-abierta.jpg" alt="Kit promocional de Burger King: camiseta, libreta, calcetines, bolígrafo y donuts">
+            <img src="fotos/burger-king/bk-caja-abierta.webp" alt="Kit de Burger King: camiseta, libreta, calcetines, bolígrafo y mini hamburguesas de chuche" width="553" height="810" loading="lazy">
             <figcaption><em>Burger King · 2021</em></figcaption>
           </figure>
           <figure class="slide">
-            <img src="fotos/cbre/cbre-kit-reencuentro.jpg" alt="Kit «Por fin nos reencontramos» de CBRE: bolsa de tela, gel, bote de chuches y tarjeta">
+            <img src="fotos/cbre/cbre-kit-reencuentro.webp" alt="Kit «Por fin nos reencontramos» de CBRE: bolsa de tela, gel, bote de chuches y tarjeta" width="1120" height="1400" loading="lazy">
             <figcaption><em>CBRE · 2022</em></figcaption>
           </figure>
           <figure class="slide">
-            <img src="fotos/microsoft/microsoft-kit.jpg" alt="Kit de Microsoft: caja con snacks y bebidas, con una tarjeta de Copilot">
+            <img src="fotos/microsoft/microsoft-kit.webp" alt="Kit de Microsoft: caja con snacks y bebidas, con una tarjeta de Copilot" width="1120" height="1400" loading="lazy">
             <figcaption><em>Microsoft · 2026</em></figcaption>
           </figure>
           </div>
@@ -503,13 +527,13 @@
     <div class="wrap">
       <p>Han confiado en nosotros</p>
       <ul class="logos">
-        <li><img src="logos/burger-king.png" alt="Burger King"></li>
-        <li><img src="logos/cbre.png" alt="CBRE"></li>
-        <li><img src="logos/zoetis.png" alt="Zoetis"></li>
-        <li><img src="logos/microsoft.png" alt="Microsoft"></li>
-        <li><img src="logos/telefonica.png" alt="Telefónica"></li>
-        <li><img src="logos/netcentric.png" alt="Netcentric"></li>
-        <li><img src="logos/dcycle.png" alt="Dcycle"></li>
+        <li><img src="logos/burger-king.webp" alt="Burger King" width="182" height="200"></li>
+        <li><img src="logos/cbre.webp" alt="CBRE" width="396" height="104"></li>
+        <li><img src="logos/zoetis.webp" alt="Zoetis" width="645" height="249"></li>
+        <li><img src="logos/microsoft.webp" alt="Microsoft" width="493" height="115"></li>
+        <li><img src="logos/telefonica.webp" alt="Telefónica" width="732" height="185"></li>
+        <li><img src="logos/netcentric.webp" alt="Netcentric" width="1025" height="168"></li>
+        <li><img src="logos/dcycle.webp" alt="Dcycle" width="541" height="198"></li>
       </ul>
     </div>
   </section>
@@ -529,7 +553,10 @@
         </li>
         <li class="row">
           <h3>Ferias, congresos y convenciones</h3>
-          <p>El regalo que la gente se lleva de tu stand o de tu evento, y lo que hace que se acuerden de ti al volver a la oficina.</p>
+          <div>
+            <p>El regalo que la gente se lleva de tu stand o de tu evento, y lo que hace que se acuerden de ti al volver a la oficina.</p>
+            <a class="text-link" href="/casos/netcentric">Ver ejemplo: 600 kits para Netcentric</a>
+          </div>
           <div class="contents"><span class="k">Suele llevar</span><span class="item">Bolsa de tela</span><span class="item">Algo rico para picar</span><span class="item">Tarjeta con QR</span></div>
         </li>
         <li class="row">
@@ -549,7 +576,10 @@
         </li>
         <li class="row">
           <h3>Welcome packs</h3>
-          <p>Kits de bienvenida para una nueva incorporación, un cliente nuevo o un partner con el que empiezas a trabajar.</p>
+          <div>
+            <p>Kits de bienvenida para una nueva incorporación, un cliente nuevo o un partner con el que empiezas a trabajar.</p>
+            <a class="text-link" href="/casos/burger-king">Ver ejemplo: 550 kits para Burger King</a>
+          </div>
           <div class="contents"><span class="k">Suele llevar</span><span class="item">Caja</span><span class="item">Taza</span><span class="item">Libreta</span><span class="item">Nota de bienvenida</span></div>
         </li>
       </ul>
@@ -883,16 +913,6 @@
 
 </main>
 
-<button type="button" id="paleta-dot" class="paleta-dot" aria-label="Modo muestra: probar paletas de color (uso interno)" aria-haspopup="true" aria-expanded="false" aria-controls="paleta-panel" title="Modo muestra"></button>
-<div id="paleta-panel" class="paleta-panel" hidden>
-  <div class="paleta-panel-head">
-    <span>Modo muestra — paletas</span>
-    <button type="button" id="paleta-cerrar" aria-label="Cerrar">✕</button>
-  </div>
-  <ul class="paleta-lista" id="paleta-lista"></ul>
-  <button type="button" id="paleta-reset" class="paleta-reset">Restablecer paleta actual</button>
-</div>
-
 <footer>
   <div class="wrap foot-top">
     <span class="brand">Oh My Kit!</span>
@@ -900,7 +920,7 @@
   </div>
   <p class="wrap foot-tagline">Kits y regalos de empresa personalizados, montados a mano. Envíos a toda España.</p>
   <div class="wrap foot-bottom">
-    <span>© 2026 Oh My Kit!</span>
+    <span>© 2027 Oh My Kit!</span>
     <ul>
       <li><a href="/quienes-somos">Quiénes somos</a></li>
       <li><a href="/aviso-legal">Aviso legal</a></li>
@@ -1257,217 +1277,26 @@
     ir(0); reiniciar();
   })();
 
-  // --- Modo muestra: probar paletas de color (botón oculto, uso interno) -
-  // Solo cambia los 24 colores de :root, nunca la tipografía. No persiste
-  // entre recargas: la paleta por defecto que ve cualquier visitante sigue
-  // siendo "Rosa empolvado", la del :root del CSS de arriba.
+  // --- Menú en móvil/tableta: botón de hamburguesa -----------------------
   (function(){
-    var dot   = document.getElementById('paleta-dot'),
-        panel = document.getElementById('paleta-panel'),
-        lista = document.getElementById('paleta-lista'),
-        cerrar = document.getElementById('paleta-cerrar'),
-        reset  = document.getElementById('paleta-reset'),
-        root   = document.documentElement;
-    if(!dot || !panel) return;
+    var toggle = document.getElementById('nav-toggle'),
+        menu = document.getElementById('mobile-menu');
+    if(!toggle || !menu) return;
 
-    var PALETAS = {
-      rosa: { nombre:'Rosa empolvado (actual)', vars:{
-        '--paper':'#F4EEEE', '--paper-deep':'#E9D9D8', '--label':'#FAF8F8', '--ink':'#30201F', '--ink-deep':'#211514', '--ink-soft':'#7D5754', '--rule':'#DBCBC9', '--faint':'#AF6F6A', '--hatch':'#E0D0CF',
-        '--field':'#DDA7A2', '--on-field':'#2B1B1C', '--on-field-soft':'#6E4747', '--accent':'#93453F',
-        '--btn-face':'#532B28', '--btn-text':'#F7EFEA', '--btn-shadow':'#DDA7A2', '--btn-shadow-field':'#211514',
-        '--dark':'#362423', '--dark-rule':'#4E3634', '--on-dark':'#D2C7C6', '--dark-accent':'#EDB5AF',
-        '--darkest':'#211514', '--darkest-rule':'#3E2C2B', '--darkest-muted':'#A89694'
-      }},
-      lacre: { nombre:'Lacre', vars:{
-        '--paper':'#F4EEEE', '--paper-deep':'#E9D9D8', '--label':'#FAF8F8', '--ink':'#30201F', '--ink-deep':'#211514', '--ink-soft':'#7D5654', '--rule':'#DBCBC9', '--faint':'#AF6E6A', '--hatch':'#E0D0CF',
-        '--field':'#9E2F28', '--on-field':'#FBF1E6', '--on-field-soft':'#E9BFB5', '--accent':'#9E2F28',
-        '--btn-face':'#30201F', '--btn-text':'#F3EADB', '--btn-shadow':'#9E2F28', '--btn-shadow-field':'#F4EEEE',
-        '--dark':'#362423', '--dark-rule':'#4E3634', '--on-dark':'#D2C7C6', '--dark-accent':'#E07A6B',
-        '--darkest':'#211514', '--darkest-rule':'#3E2C2B', '--darkest-muted':'#A89694'
-      }},
-      kraft: { nombre:'Kraft y cereza', vars:{
-        '--paper':'#F4EEEF', '--paper-deep':'#E9D8DA', '--label':'#FAF8F8', '--ink':'#301F21', '--ink-deep':'#211415', '--ink-soft':'#7D5458', '--rule':'#DBC9CB', '--faint':'#AF6A71', '--hatch':'#E0CFD1',
-        '--field':'#C49A6C', '--on-field':'#1F1712', '--on-field-soft':'#5A4330', '--accent':'#A32E3A',
-        '--btn-face':'#53282C', '--btn-text':'#FBF7F1', '--btn-shadow':'#2E231C', '--btn-shadow-field':'#211415',
-        '--dark':'#362325', '--dark-rule':'#4E3437', '--on-dark':'#D2C6C7', '--dark-accent':'#E0707A',
-        '--darkest':'#211415', '--darkest-rule':'#3E2B2D', '--darkest-muted':'#A89496'
-      }},
-      miel: { nombre:'Miel y lino', vars:{
-        '--paper':'#F4F2EE', '--paper-deep':'#E9E3D8', '--label':'#FAF9F8', '--ink':'#302B1F', '--ink-deep':'#211D14', '--ink-soft':'#6E6249', '--rule':'#DBD6C9', '--faint':'#9F8856', '--hatch':'#E0DBCF',
-        '--field':'#D9A441', '--on-field':'#221B10', '--on-field-soft':'#5E4A1C', '--accent':'#7D5A10',
-        '--btn-face':'#534528', '--btn-text':'#F5EFE3', '--btn-shadow':'#D9A441', '--btn-shadow-field':'#211D14',
-        '--dark':'#363023', '--dark-rule':'#4E4634', '--on-dark':'#D2CEC6', '--dark-accent':'#E3B458',
-        '--darkest':'#211D14', '--darkest-rule':'#3E382B', '--darkest-muted':'#A8A294'
-      }},
-      calabaza: { nombre:'Calabaza y chocolate', vars:{
-        '--paper':'#F4F1EE', '--paper-deep':'#E9E0D8', '--label':'#FAF9F8', '--ink':'#30271F', '--ink-deep':'#211A14', '--ink-soft':'#745F4E', '--rule':'#DBD2C9', '--faint':'#AB8463', '--hatch':'#E0D7CF',
-        '--field':'#D97B2E', '--on-field':'#2A170E', '--on-field-soft':'#6E3D17', '--accent':'#9F581C',
-        '--btn-face':'#533B28', '--btn-text':'#F7EEDF', '--btn-shadow':'#D97B2E', '--btn-shadow-field':'#211A14',
-        '--dark':'#362C23', '--dark-rule':'#4E4034', '--on-dark':'#D2CBC6', '--dark-accent':'#DB8037',
-        '--darkest':'#211A14', '--darkest-rule':'#3E332B', '--darkest-muted':'#A89D94'
-      }},
-      verde: { nombre:'Verde botella y crema', vars:{
-        '--paper':'#EEF4F1', '--paper-deep':'#D8E9E1', '--label':'#F8FAF9', '--ink':'#1F3028', '--ink-deep':'#14211B', '--ink-soft':'#496E5D', '--rule':'#C9DBD3', '--faint':'#529877', '--hatch':'#CFE0D8',
-        '--field':'#1D724A', '--on-field':'#FAF9F7', '--on-field-soft':'#AFCFC0', '--accent':'#247B52',
-        '--btn-face':'#1F3028', '--btn-text':'#F5F1ED', '--btn-shadow':'#1D724A', '--btn-shadow-field':'#EEF4F1',
-        '--dark':'#23362D', '--dark-rule':'#344E42', '--on-dark':'#C6D2CC', '--dark-accent':'#7ECEA8',
-        '--darkest':'#14211B', '--darkest-rule':'#2B3E35', '--darkest-muted':'#94A89F'
-      }},
-      azul: { nombre:'Azul medianoche y cobre', vars:{
-        '--paper':'#EEF1F4', '--paper-deep':'#D8DFE9', '--label':'#F8F8FA', '--ink':'#1F2630', '--ink-deep':'#141A21', '--ink-soft':'#52637A', '--rule':'#C9D1DB', '--faint':'#6A87AF', '--hatch':'#CFD6E0',
-        '--field':'#1D4272', '--on-field':'#FAF9F7', '--on-field-soft':'#AFBDCF', '--accent':'#346AB2',
-        '--btn-face':'#1F2630', '--btn-text':'#F5F1ED', '--btn-shadow':'#1D4272', '--btn-shadow-field':'#EEF1F4',
-        '--dark':'#232B36', '--dark-rule':'#343F4E', '--on-dark':'#C6CBD2', '--dark-accent':'#CEA37E',
-        '--darkest':'#141A21', '--darkest-rule':'#2B333E', '--darkest-muted':'#949DA8'
-      }},
-      ciruela: { nombre:'Ciruela y oro viejo', vars:{
-        '--paper':'#F4EEF4', '--paper-deep':'#E9D8E9', '--label':'#FAF8FA', '--ink':'#301F30', '--ink-deep':'#211421', '--ink-soft':'#7D547D', '--rule':'#DBC9DB', '--faint':'#AF6AAF', '--hatch':'#E0CFE0',
-        '--field':'#682768', '--on-field':'#FAF9F7', '--on-field-soft':'#CFAFCF', '--accent':'#A145A1',
-        '--btn-face':'#301F30', '--btn-text':'#F5F1ED', '--btn-shadow':'#682768', '--btn-shadow-field':'#F4EEF4',
-        '--dark':'#362336', '--dark-rule':'#4E344E', '--on-dark':'#D2C6D2', '--dark-accent':'#CEB67E',
-        '--darkest':'#211421', '--darkest-rule':'#3E2B3E', '--darkest-muted':'#A894A8'
-      }},
-      pizarra: { nombre:'Pizarra y coral quemado', vars:{
-        '--paper':'#EEF2F4', '--paper-deep':'#D8E2E9', '--label':'#F8F9FA', '--ink':'#1F2930', '--ink-deep':'#141C21', '--ink-soft':'#4E6574', '--rule':'#C9D4DB', '--faint':'#638FAB', '--hatch':'#CFD9E0',
-        '--field':'#2E4C60', '--on-field':'#FAF8F7', '--on-field-soft':'#AFC2CF', '--accent':'#496F88',
-        '--btn-face':'#1F2930', '--btn-text':'#F5F0ED', '--btn-shadow':'#2E4C60', '--btn-shadow-field':'#EEF2F4',
-        '--dark':'#232F36', '--dark-rule':'#34444E', '--on-dark':'#C6CDD2', '--dark-accent':'#CE8C7E',
-        '--darkest':'#141C21', '--darkest-rule':'#2B363E', '--darkest-muted':'#94A0A8'
-      }},
-      granate: { nombre:'Granate y arena', vars:{
-        '--paper':'#F4EEEE', '--paper-deep':'#E9D8D9', '--label':'#FAF8F8', '--ink':'#301F20', '--ink-deep':'#211415', '--ink-soft':'#7D5457', '--rule':'#DBC9CB', '--faint':'#AF6A6F', '--hatch':'#E0CFD0',
-        '--field':'#721D24', '--on-field':'#FAF9F7', '--on-field-soft':'#CFAFB2', '--accent':'#B2343E',
-        '--btn-face':'#301F20', '--btn-text':'#F5F1ED', '--btn-shadow':'#721D24', '--btn-shadow-field':'#F4EEEE',
-        '--dark':'#362324', '--dark-rule':'#4E3436', '--on-dark':'#D2C6C7', '--dark-accent':'#D1858B',
-        '--darkest':'#211415', '--darkest-rule':'#3E2B2C', '--darkest-muted':'#A89496'
-      }},
-      oliva: { nombre:'Oliva y hueso', vars:{
-        '--paper':'#F3F4EE', '--paper-deep':'#E7E9D8', '--label':'#F9FAF8', '--ink':'#2E301F', '--ink-deep':'#202114', '--ink-soft':'#666B47', '--rule':'#D9DBC9', '--faint':'#89924F', '--hatch':'#DEE0CF',
-        '--field':'#67721D', '--on-field':'#FAF9F7', '--on-field-soft':'#CBCFAF', '--accent':'#687321',
-        '--btn-face':'#2E301F', '--btn-text':'#F5F3ED', '--btn-shadow':'#67721D', '--btn-shadow-field':'#F3F4EE',
-        '--dark':'#343623', '--dark-rule':'#4B4E34', '--on-dark':'#D0D2C6', '--dark-accent':'#C3CE7E',
-        '--darkest':'#202114', '--darkest-rule':'#3B3E2B', '--darkest-muted':'#A5A894'
-      }},
-      mostaza: { nombre:'Mostaza y antracita', vars:{
-        '--paper':'#F4F2EE', '--paper-deep':'#E9E4D8', '--label':'#FAF9F8', '--ink':'#302B1F', '--ink-deep':'#211E14', '--ink-soft':'#6E6349', '--rule':'#DBD6C9', '--faint':'#9F8A56', '--hatch':'#E0DBCF',
-        '--field':'#E0C585', '--on-field':'#211D14', '--on-field-soft':'#71613D', '--accent':'#826726',
-        '--btn-face':'#534628', '--btn-text':'#F5F2ED', '--btn-shadow':'#E0C585', '--btn-shadow-field':'#211E14',
-        '--dark':'#363123', '--dark-rule':'#4E4634', '--on-dark':'#D2CFC6', '--dark-accent':'#CEB67E',
-        '--darkest':'#211E14', '--darkest-rule':'#3E382B', '--darkest-muted':'#A8A294'
-      }},
-      vino: { nombre:'Vino y pergamino', vars:{
-        '--paper':'#F4EEF1', '--paper-deep':'#E9D8E1', '--label':'#FAF8F9', '--ink':'#301F28', '--ink-deep':'#21141B', '--ink-soft':'#7D546A', '--rule':'#DBC9D3', '--faint':'#AF6A8E', '--hatch':'#E0CFD8',
-        '--field':'#68274A', '--on-field':'#FAF9F7', '--on-field-soft':'#CFAFC0', '--accent':'#A14576',
-        '--btn-face':'#301F28', '--btn-text':'#F5F2ED', '--btn-shadow':'#68274A', '--btn-shadow-field':'#F4EEF1',
-        '--dark':'#36232D', '--dark-rule':'#4E3442', '--on-dark':'#D2C6CC', '--dark-accent':'#CF81AB',
-        '--darkest':'#21141B', '--darkest-rule':'#3E2B35', '--darkest-muted':'#A8949F'
-      }},
-      turquesa: { nombre:'Turquesa apagado y tierra', vars:{
-        '--paper':'#EEF3F4', '--paper-deep':'#D8E7E9', '--label':'#F8F9FA', '--ink':'#1F2E30', '--ink-deep':'#142021', '--ink-soft':'#496A6E', '--rule':'#C9D9DB', '--faint':'#54949C', '--hatch':'#CFDEE0',
-        '--field':'#2E5B60', '--on-field':'#FAF9F7', '--on-field-soft':'#AFCCCF', '--accent':'#42757B',
-        '--btn-face':'#1F2E30', '--btn-text':'#F5F1ED', '--btn-shadow':'#2E5B60', '--btn-shadow-field':'#EEF3F4',
-        '--dark':'#233436', '--dark-rule':'#344B4E', '--on-dark':'#C6D1D2', '--dark-accent':'#7EC6CE',
-        '--darkest':'#142021', '--darkest-rule':'#2B3C3E', '--darkest-muted':'#94A6A8'
-      }},
-      berenjena: { nombre:'Berenjena y melocotón', vars:{
-        '--paper':'#F3EEF4', '--paper-deep':'#E6D8E9', '--label':'#F9F8FA', '--ink':'#2D1F30', '--ink-deep':'#1F1421', '--ink-soft':'#77547D', '--rule':'#D8C9DB', '--faint':'#A36AAF', '--hatch':'#DDCFE0',
-        '--field':'#592D62', '--on-field':'#FAF8F7', '--on-field-soft':'#CAAFCF', '--accent':'#8B4E97',
-        '--btn-face':'#2D1F30', '--btn-text':'#F5F0ED', '--btn-shadow':'#592D62', '--btn-shadow-field':'#F3EEF4',
-        '--dark':'#332336', '--dark-rule':'#4A344E', '--on-dark':'#D0C6D2', '--dark-accent':'#CE9B7E',
-        '--darkest':'#1F1421', '--darkest-rule':'#3B2B3E', '--darkest-muted':'#A594A8'
-      }},
-      musgo: { nombre:'Musgo y canela', vars:{
-        '--paper':'#F0F4EE', '--paper-deep':'#DFE9D8', '--label':'#F8FAF8', '--ink':'#26301F', '--ink-deep':'#192114', '--ink-soft':'#566B47', '--rule':'#D1DBC9', '--faint':'#6F9852', '--hatch':'#D6E0CF',
-        '--field':'#43622D', '--on-field':'#FAF9F7', '--on-field-soft':'#BDCFAF', '--accent':'#54763D',
-        '--btn-face':'#26301F', '--btn-text':'#F5F1ED', '--btn-shadow':'#43622D', '--btn-shadow-field':'#F0F4EE',
-        '--dark':'#2B3623', '--dark-rule':'#3F4E34', '--on-dark':'#CBD2C6', '--dark-accent':'#CEA37E',
-        '--darkest':'#192114', '--darkest-rule':'#323E2B', '--darkest-muted':'#9CA894'
-      }},
-      anil: { nombre:'Añil y marfil', vars:{
-        '--paper':'#EEEFF4', '--paper-deep':'#D8DBE9', '--label':'#F8F8FA', '--ink':'#1F2230', '--ink-deep':'#141721', '--ink-soft':'#565E81', '--rule':'#C9CDDB', '--faint':'#6A77AF', '--hatch':'#CFD2E0',
-        '--field':'#1D2E72', '--on-field':'#FAF9F7', '--on-field-soft':'#AFB6CF', '--accent':'#344DB2',
-        '--btn-face':'#1F2230', '--btn-text':'#F5F2ED', '--btn-shadow':'#1D2E72', '--btn-shadow-field':'#EEEFF4',
-        '--dark':'#232736', '--dark-rule':'#34394E', '--on-dark':'#C6C8D2', '--dark-accent':'#8997D2',
-        '--darkest':'#141721', '--darkest-rule':'#2B2F3E', '--darkest-muted':'#9498A8'
-      }},
-      bronce: { nombre:'Bronce y humo', vars:{
-        '--paper':'#F4F1EE', '--paper-deep':'#E9E1D8', '--label':'#FAF9F8', '--ink':'#30281F', '--ink-deep':'#211B14', '--ink-soft':'#74624E', '--rule':'#DBD3C9', '--faint':'#A8855D', '--hatch':'#E0D8CF',
-        '--field':'#E0B685', '--on-field':'#211C14', '--on-field-soft':'#71583D', '--accent':'#92622A',
-        '--btn-face':'#533F28', '--btn-text':'#F5F1ED', '--btn-shadow':'#E0B685', '--btn-shadow-field':'#211B14',
-        '--dark':'#362D23', '--dark-rule':'#4E4234', '--on-dark':'#D2CCC6', '--dark-accent':'#CEA87E',
-        '--darkest':'#211B14', '--darkest-rule':'#3E352B', '--darkest-muted':'#A89F94'
-      }},
-      avellana: { nombre:'Avellana y burdeos', vars:{
-        '--paper':'#F4EEEF', '--paper-deep':'#E9D8DB', '--label':'#FAF8F8', '--ink':'#301F22', '--ink-deep':'#211416', '--ink-soft':'#7D545B', '--rule':'#DBC9CC', '--faint':'#AF6A75', '--hatch':'#E0CFD2',
-        '--field':'#E0B285', '--on-field':'#211A14', '--on-field-soft':'#71573D', '--accent':'#B23449',
-        '--btn-face':'#53282F', '--btn-text':'#F5F1ED', '--btn-shadow':'#E0B285', '--btn-shadow-field':'#211416',
-        '--dark':'#362326', '--dark-rule':'#4E3438', '--on-dark':'#D2C6C8', '--dark-accent':'#CF818E',
-        '--darkest':'#211416', '--darkest-rule':'#3E2B2E', '--darkest-muted':'#A89498'
-      }},
-      lavanda: { nombre:'Lavanda y grafito', vars:{
-        '--paper':'#F0EEF4', '--paper-deep':'#DDD8E9', '--label':'#F8F8FA', '--ink':'#241F30', '--ink-deep':'#181421', '--ink-soft':'#635681', '--rule':'#CFC9DB', '--faint':'#7F6AAF', '--hatch':'#D4CFE0',
-        '--field':'#A085E0', '--on-field':'#161421', '--on-field-soft':'#4A3B6D', '--accent':'#5A34B2',
-        '--btn-face':'#352853', '--btn-text':'#EEEDF5', '--btn-shadow':'#A085E0', '--btn-shadow-field':'#181421',
-        '--dark':'#292336', '--dark-rule':'#3C344E', '--on-dark':'#CAC6D2', '--dark-accent':'#9981CF',
-        '--darkest':'#181421', '--darkest-rule':'#312B3E', '--darkest-muted':'#9A94A8'
-      }}
-    };
+    function abre(){ menu.hidden = false; toggle.setAttribute('aria-expanded', 'true'); }
+    function cierra(){ menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); }
 
-    var activa = 'rosa';
-
-    Object.keys(PALETAS).forEach(function(key){
-      var p = PALETAS[key],
-          li = document.createElement('li'),
-          btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'paleta-opcion';
-      btn.dataset.paleta = key;
-      btn.setAttribute('aria-pressed', String(key === activa));
-      var swatches = document.createElement('span');
-      swatches.className = 'paleta-swatches';
-      ['--accent', '--field', '--dark', '--paper'].forEach(function(v){
-        var i = document.createElement('i');
-        i.style.background = p.vars[v];
-        swatches.appendChild(i);
-      });
-      var label = document.createElement('span');
-      label.textContent = p.nombre;
-      btn.appendChild(swatches);
-      btn.appendChild(label);
-      btn.addEventListener('click', function(){ aplica(key); });
-      li.appendChild(btn);
-      lista.appendChild(li);
+    toggle.addEventListener('click', function(){ menu.hidden ? abre() : cierra(); });
+    Array.prototype.forEach.call(menu.querySelectorAll('a'), function(a){
+      a.addEventListener('click', cierra);
     });
-
-    function aplica(key){
-      var p = PALETAS[key];
-      if(!p) return;
-      Object.keys(p.vars).forEach(function(v){ root.style.setProperty(v, p.vars[v]); });
-      activa = key;
-      Array.prototype.forEach.call(lista.querySelectorAll('.paleta-opcion'), function(b){
-        b.setAttribute('aria-pressed', String(b.dataset.paleta === key));
-      });
-    }
-
-    function restablece(){
-      Object.keys(PALETAS.rosa.vars).forEach(function(v){ root.style.removeProperty(v); });
-      activa = 'rosa';
-      Array.prototype.forEach.call(lista.querySelectorAll('.paleta-opcion'), function(b){
-        b.setAttribute('aria-pressed', String(b.dataset.paleta === 'rosa'));
-      });
-    }
-
-    function abre(){ panel.hidden = false; dot.setAttribute('aria-expanded', 'true'); }
-    function cierra(){ panel.hidden = true; dot.setAttribute('aria-expanded', 'false'); dot.focus(); }
-
-    dot.addEventListener('click', function(){ panel.hidden ? abre() : cierra(); });
-    cerrar.addEventListener('click', cierra);
-    reset.addEventListener('click', restablece);
-    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !panel.hidden) cierra(); });
-    document.addEventListener('click', function(e){
-      if(panel.hidden || panel.contains(e.target) || e.target === dot) return;
-      panel.hidden = true;
-      dot.setAttribute('aria-expanded', 'false');
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !menu.hidden){ cierra(); toggle.focus(); }
+    });
+    // Si la ventana pasa a ser de escritorio con el menú abierto (p.ej. al
+    // girar una tableta), se cierra para que no se quede "fantasma".
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 900 && !menu.hidden) cierra();
     });
   })();
 </script>

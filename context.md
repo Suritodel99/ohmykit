@@ -2,7 +2,7 @@
 
 > **Para qué sirve este archivo.** Es la memoria del proyecto entre sesiones: qué se decidió, por qué, qué se descartó y qué queda pendiente. Al empezar una sesión nueva, léelo entero antes de tocar nada. Al terminar, actualízalo con lo que haya cambiado.
 
-Última actualización: 28 de diciembre de 2026
+Última actualización: 31 de diciembre de 2026
 Objetivo del proyecto: lavado de cara de ohmykit.com, pasando de un modelo mixto B2B/B2C con venta directa en web a un negocio **exclusivamente B2B**, sin checkout ni compra directa. El foco del negocio no es merchandising genérico de empresa, sino **packs/kits personalizados para eventos concretos y campañas de marketing concretas** (y, puntualmente, welcome packs).
 
 ## 1. Diagnóstico de la web actual (ohmykit.com)
@@ -363,6 +363,32 @@ El cliente encargó una auditoría de SEO a una agencia externa, que entregó un
 **Puntos para confirmar con el cliente** (no bloquean el resto, pero no se han podido verificar de forma independiente):
 - El enlace de Instagram (`instagram.com/ohmykit`) lo da el documento de la agencia como un hecho — no hay forma de comprobar desde aquí que sea la cuenta real de Bea antes de publicar.
 - "Quién hay detrás" quedó bastante más corto y con menos del tono "corporativo" deliberado de v26 — es el texto literal que pedía el documento, pero es un cambio de tono real frente a una instrucción anterior explícita del cliente.
+
+### v34 — Ronda 2 de SEO (`cambios-web-ohmykit-ronda-2.md`)
+
+Segunda remesa de la misma agencia, con las mismas reglas explícitas que la primera (no inventar datos, usar los textos literales, no precios/mínimo de importe). Aplicado casi todo; un punto se dejó pendiente de confirmar con el cliente por chocar con una instrucción explícita anterior (ver más abajo).
+
+**Quitado el selector de paletas (v29/v31/v32)**: era una herramienta interna, ya cumplió su función. Fuera el botón, el panel, su CSS y su JS — no guardaba nada en el navegador, así que no había persistencia que limpiar. La paleta activa (Rosa empolvado) se queda fija en el `:root`, tal cual estaba.
+
+**Menú en móvil/tableta**: por debajo de 900px los enlaces del nav se sustituyen por un botón de hamburguesa que despliega un panel con los 4 enlaces (incluida la de Preguntas frecuentes, que faltaba). Se cierra al elegir una opción, con Escape, y al pasar a escritorio con la ventana. Aplicado a las 7 páginas que llevan cabecera completa (`index.html`, `quienes-somos.html`, `404.html` y las 2 páginas de casos nuevas — `aviso-legal.html`/`privacidad.html` siguen con su cabecera mínima sin nav, no las llevaba antes y el documento no lo pedía).
+
+**Bug real encontrado al probarlo a 320px**: tanto el logo ("Oh My Kit!") como el botón "Pedir propuesta" se partían en dos líneas — exactamente el fallo que el documento pedía evitar. Causa: ninguno de los dos tenía `white-space:nowrap`, así que al no caber se envolvían en vez de desbordar. Arreglado con `nowrap` en ambos (cambio aplicado también de forma general a `.btn > span`, no solo al de la cabecera) y, por debajo de 380px, forzando la forma corta del logo ("OMK!", la misma que ya aparece al hacer scroll) en vez de dejar que se encoja hasta romper. Verificado sin desbordes ni partición de línea a 320, 360, 375, 390, 414, 428, 700, 820, 900, 1024 y 1366px.
+
+**Página 404** (antes solo existía con una cabecera mínima tipo "volver al inicio"): reconstruida con la cabecera y el pie completos del resto de la web (nav + menú móvil), `noindex`, y el texto que pedía el documento. Cloudflare Pages clásico (el modo en el que está este proyecto, conectado por git desde el panel, sin `wrangler.toml`) ya sirve un `404.html` en la raíz con código HTTP 404 real por convención propia — el fragmento de configuración de Wrangler que menciona el documento (`"not_found_handling": "404-page"`) es de un modelo de despliegue distinto ("Workers con assets"), que no es el que se usó aquí. **Pendiente de que el cliente compruebe tras desplegar** (p.ej. `curl -I` a una URL inventada) que de verdad responde 404 y no 200 — si no fuera así, habría que revisar la configuración del proyecto en el panel de Cloudflare, no algo que se resuelva solo con archivos del repo.
+
+**`_redirects`**: sustituido por la lista nueva (con y sin barra final), sin regla comodín al final — las URLs antiguas sin equivalente (bodas, etc.) caen en la 404, tal como pedía el documento.
+
+**Imágenes**: las 5 fotos del carrusel y los 7 logos de clientes pasan a `.webp` (fotos con calidad 88, logos sin pérdida visible), con `width`/`height` en todos los `<img>`, `fetchpriority="high"` en la primera foto del carrusel y `loading="lazy"` en las otras cuatro — verificado que las 5 cargan completas igualmente (al estar ya dentro del área visible de la cabecera, el navegador no las retrasa de forma perceptible). El logo de Burger King (109 KB a 740×814px para mostrarse a 36px de alto) se redujo a 182×200px — 16 KB. Alt del Burger King del carrusel corregido: eran mini hamburguesas de chuche, no donuts (comprobado mirando la foto). Los `.jpg`/`.png` originales se quedan en el repo sin usar, por si hacen falta más adelante; no se ha borrado nada.
+
+**Tipografías autoalojadas**: Gloock, Hanken Grotesk (un único archivo variable que cubre los pesos 400/500/600/700 — así es como Google Fonts los sirve realmente a navegadores modernos, un detalle que costó encontrar porque `curl` con user-agent de Chrome devolvía la misma URL para los 4 pesos y parecía un error) y DM Mono (400/500) descargados a `/fonts/` y servidos con `@font-face`, sin conexión a Google Fonts. Quitado también el párrafo de `privacidad.html` que avisaba de esa conexión, ya no aplica.
+
+**Contraste de la nota del formulario** ("Al enviar este formulario..."): dejó de usar `--on-field-soft` (que la dejaba en 3,8:1, aprobado por el documento como insuficiente) y pasa a un color propio (`#623B3B`, 4,58:1) — no se tocó la variable compartida para no oscurecer de paso los placeholders ni los puntos del carrusel, que también la usan y no estaban señalados.
+
+**Pie de página**: © 2027 en las 7 páginas.
+
+**Dos páginas de casos nuevas** (`casos/netcentric.html` → `/casos/netcentric`, `casos/burger-king.html` → `/casos/burger-king`), con la cabecera/pie/estilo de "Quiénes somos": entradilla, ficha de 4 datos, foto principal, apartados con historia/idea/contenido, galería con las 2 fotos restantes, y CTA final con enlace cruzado al otro caso. Las 6 fotos (de `ohmykit.com/wp-content/uploads/...`, la web antigua) sí se pudieron descargar — comprobadas una a una contra lo que describía el documento antes de usarlas, todo coincide. Convertidas a WebP e integradas en `fotos/netcentric/` y `fotos/burger-king/` (con nombres nuevos, sin pisar la foto que ya usaba este último para el carrusel). Enlazadas desde la tabla de ocasiones de la portada ("Ferias, congresos y convenciones" → caso Netcentric; "Welcome packs" → caso Burger King) y desde "Quiénes somos" (el nombre "Burger King" en Nuestra historia enlaza a su caso — lo de enlazar también "Netcentric" ahí queda pendiente, ver más abajo). Añadidas a `sitemap.xml` y a `_redirects` (los dos slugs del blog antiguo).
+
+**Pendiente de confirmar con el cliente — contradicción real con una instrucción anterior:** el documento pide sustituir el primer párrafo de "Nuestra historia" por uno que dice que Oh My Kit **empezó en 2013 haciendo kits a mano para celebraciones** y que luego llegó el pivote a empresas — y añadir `"foundingDate": "2013"` a los datos estructurados y mencionar el año 2013 en la `description`/`og:description` de "Quiénes somos". Esto es justo lo contrario de lo que el cliente pidió explícitamente en v26 ("no hables del tema de que antes hacíamos kits para personas, habla de que es una empresa fundada por Beatriz que hace kits a medida para empresas"). **No se ha aplicado nada de esto** (ni el párrafo, ni la description/og:description con 2013, ni el `foundingDate`, ni el enlace a "Netcentric" en el nombre dentro de esa frase, que depende del mismo párrafo) hasta que el cliente confirme si quiere recuperar esa historia de origen o si la agencia se ha equivocado sin conocer esa instrucción previa.
 
 ## 4. Entregables (artifacts publicados)
 
