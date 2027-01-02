@@ -406,6 +406,10 @@ Arreglado: `font-src 'self'` (ya no hace falta `fonts.gstatic.com`, no se usa) y
 
 **Lección para no repetir el error:** cualquier cambio futuro en qué dominios carga la web (tipografías, scripts, imágenes externas...) tiene que revisar también `_headers` — probar solo con `file://` en local no detecta un bloqueo de CSP, porque esa cabecera solo la aplica el servidor real.
 
+### v37 — Huecos en la retícula final del montaje de la caja
+
+El cliente notó dos huecos justo arriba-izquierda y arriba-derecha de la caja central, en el momento en que aparecen todas las cajas repetidas al final de la animación de scroll. Causa: `creaClones()` evitaba colocar cajas donde estaba el titular ("Lo bueno de un kit se elige antes de cerrar la caja."), midiendo su posición una sola vez al montar la escena (con el titular en su sitio). Pero desde v30 el titular se desvanece y sube mucho antes de que acabe el montaje — y las cajas repetidas solo aparecen más tarde todavía (cuando `entra > 0`, es decir, cuando ya se ha scrolleado más allá de toda la sección). Para cuando se ven, el titular lleva rato invisible, así que esa exclusión ya no evitaba nada real — solo dejaba dos celdas vacías sin motivo, justo las más cercanas al centro por arriba. Quitada la exclusión entera (la función `pisaTexto` y el cálculo de las líneas del titular); confirmado visualmente que la retícula queda completa sin overlaps raros.
+
 ## 4. Entregables (artifacts publicados)
 
 - **Landing B2B (versión actual, en producción):**

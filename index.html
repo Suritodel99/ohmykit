@@ -1121,24 +1121,15 @@
       // centro hacia abajo: ancho 44/64 y alto 26/62 del lienzo.
       var w = caja.clientWidth, S = 1.5,
           W = stage.clientWidth, H = stage.clientHeight,
-          re = stage.getBoundingClientRect(),
           bw = w * 44 / 64 * S, bh = w * 26 / 62 * S,
-          lista = [], lineas = [];
-      // Cajas de cada línea de texto del titular (no el rectángulo del bloque,
-      // que es bastante más ancho que el texto).
-      var tw = document.createTreeWalker(head, NodeFilter.SHOW_TEXT), nodo, rg = document.createRange();
-      while((nodo = tw.nextNode())){
-        rg.selectNodeContents(nodo);
-        Array.prototype.forEach.call(rg.getClientRects(), function(r){
-          if(r.width) lineas.push({ l:r.left - re.left - 26, r:r.right - re.left + 26,
-                                    t:r.top - re.top - 26,  b:r.bottom - re.top + 26 });
-        });
-      }
-      function pisaTexto(cx, top){
-        return lineas.some(function(q){
-          return cx + bw / 2 > q.l && cx - bw / 2 < q.r && top + bh > q.t && top < q.b;
-        });
-      }
+          lista = [];
+      // Antes aquí se evitaba colocar cajas sobre el titular ("Lo bueno de un
+      // kit..."), calculando su posición una sola vez al montar la escena.
+      // Desde que el titular se desvanece mucho antes de que termine el
+      // montaje (ver más abajo, pinta()), para cuando esta retícula se ve de
+      // verdad el titular ya lleva rato invisible — esa exclusión solo dejaba
+      // dos huecos sin sentido justo encima de la caja central, así que se
+      // quitó: ya no hay ningún motivo para dejar esas celdas vacías.
       for(var i = -9; i <= 9; i++){
         for(var j = -9; j <= 9; j++){
           if(!i && !j) continue;                        // ese es el kit real
@@ -1146,7 +1137,6 @@
               cx = W / 2 + dx * S, top = H / 2 + dy * S;
           if(cx + bw / 2 < 0 || cx - bw / 2 > W) continue;      // fuera de la escena
           if(top + bh < 0 || top > H) continue;
-          if(pisaTexto(cx, top)) continue;                      // sobre el titular
           lista.push({ i:i, j:j, dx:dx, dy:dy });
         }
       }
